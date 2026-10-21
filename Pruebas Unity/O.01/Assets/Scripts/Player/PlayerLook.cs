@@ -15,7 +15,6 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private float fieldOfView = 70f;
 
     private PlayerMovement movement;
-    private Health health;
     private Renderer[] bodyRenderers;
     private Transform eye;
     private CinemachineVirtualCamera lookCamera;
@@ -26,7 +25,6 @@ public class PlayerLook : MonoBehaviour
     void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        health = GetComponent<Health>();
         bodyRenderers = new Renderer[0];
 
         // Altura de los ojos: un poco por debajo de la parte de arriba de la cápsula
@@ -50,9 +48,8 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        if (health == null) health = GetComponent<Health>();
 
-        bool canLook = Time.timeScale > 0f && !Modal.IsOpen && (health == null || !health.IsDead);
+        bool canLook = Time.timeScale > 0f && !Modal.IsOpen;
         bool wantsLook = canLook && Input.GetMouseButton(lookMouseButton);
 
         if (wantsLook && !IsLooking) StartLooking();

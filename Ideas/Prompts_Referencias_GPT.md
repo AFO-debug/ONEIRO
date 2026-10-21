@@ -4,6 +4,22 @@ Cómo usarlos: pega primero el **bloque de estilo base** y luego el prompt de la
 
 Cuando una imagen te guste: *"mantén exactamente este estilo y genera la misma escena desde otro ángulo de cámara"*.
 
+## Bloque de estilo low-poly PS1 (recomendado)
+
+Más técnico que el bloque base: sirve para que GPT no "embellezca" la imagen como si fuera una ilustración.
+
+```text
+Estilo: captura de pantalla real de un videojuego de PlayStation 1 de 1999, renderizado en 3D en tiempo real, NO ilustración ni pintura digital. Polígonos grandes y visibles, modelos con pocas caras, sombreado plano o Gouraud, texturas de 128x128 píxeles estiradas y borrosas, deformación afín de texturas, vértices que tiemblan, resolución 320x240 ampliada sin suavizar, tramado de colores (dithering) y bandas de color. Niebla de distancia que oculta el final del escenario. Cámara fija cinematográfica como en Silent Hill 1 o Resident Evil 1. Referencias de look: Silent Hill (1999), Signalis, juegos de la colección Haunted PS1. Paleta de pasteles fríos: blanco hueso #E9E4DA, azul pálido #B9CBE0, rosa pálido #E7B7C6, rosa lavanda #C9A3C4; rojo solo en detalles importantes. Algo en la escena tiene que estar sutilmente mal. Sin estilo anime, sin detalle pintado a mano, sin iluminación de ilustración, sin texto. Formato 4:3.
+```
+
+Para el protagonista, agregar siempre al final:
+
+```text
+El protagonista es un modelo 3D low-poly de unas 300 caras: una figura humana totalmente negra y lisa, sin ropa ni pelo, sin rostro, con dos cuencas oscuras en lugar de ojos y un pequeño corazón rosa apenas visible en el pecho.
+```
+
+Si la imagen sale demasiado "linda": *"más feo técnicamente: menos polígonos, texturas más pixeladas, que parezca una captura real de PS1 y no un concept art"*.
+
 ## Bloque de estilo base (va antes de cada prompt)
 
 ```text
@@ -81,3 +97,32 @@ Lámina de dirección de arte para un videojuego dreamcore de survival horror. A
 ```text
 Captura de un videojuego estilo HD-2D (como Octopath Traveler) pero de terror onírico: un escenario 3D low-poly de una sala de mansión con niebla y luz pastel, y dentro, el protagonista como sprite de pixel art de 64 píxeles de alto: una figura humana totalmente negra, de contorno claro, con cuencas en lugar de ojos y un corazón rosa tenue apenas visible en el pecho. El sprite proyecta sombra en el suelo 3D. Profundidad de campo suave en el fondo. Cámara fija en ángulo de tres cuartos desde arriba.
 ```
+
+## 13. La plaza central del nivel 1 (el espacio del ojo)
+
+Prompt completo, no necesita el bloque de estilo (ya lo incluye al final).
+
+```text
+Escena: la plaza central de un sueño, en un videojuego de survival horror dreamcore. Composición exactamente así, vista desde una cámara fija elevada, ligeramente en picado, desde la esquina inferior izquierda de la plaza:
+
+LADO IZQUIERDO (ocupa el 40 % izquierdo de la imagen): la fachada de una casa antigua de piedra color lavanda grisáceo, de dos pisos. Abajo a la izquierda, una puerta de madera rosa pálido con una sola rosa roja enganchada en el picaporte. Junto a la puerta, un farol de pared encendido con luz cálida. En la pared, un cuadro con marco dorado que muestra un cielo con nubes. Una escalera exterior de piedra sube en diagonal hacia un balcón con baranda en el segundo piso. Detrás de la casa, al fondo del pasaje, un arco de piedra por el que se ve un campo de rosas rojas en la niebla. En primer plano, abajo a la izquierda, arbustos de rosas lilas y rosadas, grandes y cercanos a la cámara. Un banco de madera simple contra el muro bajo.
+
+CENTRO: un camino de baldosas en damero de colores lila, rosa pálido y blanco hueso, que va de la cámara hacia el arco. Sobre el camino, de pie y de espaldas a la cámara, el protagonista, pequeño, mirando hacia la fuente.
+
+LADO DERECHO (ocupa el 55 % derecho): una fuente octogonal grande de piedra clara, con escalones y un estanque de agua quieta que refleja el cielo. En el centro, sobre un pedestal cubierto de rosas rosadas y rojas, la estatua de una figura encapuchada sin rostro, con una pequeña corona, que sostiene una rosa roja contra el pecho con las dos manos.
+
+FONDO Y CIELO: la plaza termina en un borde que cae a un mar de niebla blanca. A lo lejos, flotando en la niebla, ruinas de torres y estandartes rosados colgando de la nada, muy desdibujados. En el cielo, entre las nubes, un ojo gigante con el iris rojo y la pupila negra, abierto, mirando hacia la plaza. No hay ninguna iglesia ni ningún camino de rosas en el cielo ni en el horizonte de la plaza: solo niebla, nubes y ruinas lejanas.
+
+EL MARCO (lo más importante): a la derecha de la fuente, de pie sobre las baldosas, un marco de madera dorada vacío, del tamaño de una puerta, sin pared detrás. A través del marco NO se ve la plaza, sino otro lugar: un cielo azul limpio de día y un campo de rosas rojas que se extiende lejos, y en el fondo de ese campo, muy pequeña y lejana, casi en el horizonte, la silueta de una iglesia de madera con una torre alta y una luz rosa en su puerta. La iglesia solo existe dentro del marco. Alrededor del marco, por fuera, la plaza sigue normal, con niebla.
+
+LUZ Y AMBIENTE: luz blanca difusa de un cielo nublado sin sol visible, niebla baja que cubre el borde de la plaza, sombras muy suaves. Paleta: blanco hueso #E9E4DA, lavanda #C9A3C4, azul pálido #B9CBE0, rosa pálido #E7B7C6; el rojo solo en la rosa del picaporte, la rosa de la estatua, el iris del ojo y las rosas del campo detrás del marco. Sensación: bonita, tranquila y silenciosa, pero algo está mal: el ojo vigila, nada se mueve, no hay nadie más.
+
+PROTAGONISTA: una figura humana totalmente negra y lisa, sin ropa ni pelo, sin rostro, con dos cuencas oscuras en lugar de ojos y un pequeño corazón rosa apenas visible en el pecho.
+
+ESTILO: captura de pantalla real de un videojuego de PlayStation 1 de 1999, renderizado en 3D en tiempo real, NO ilustración ni pintura digital. Polígonos grandes y visibles, modelos con pocas caras, texturas de baja resolución estiradas y borrosas, deformación afín de texturas, resolución 320x240 ampliada sin suavizar, tramado de colores (dithering) y bandas de color, niebla de distancia. El protagonista es un modelo 3D low-poly de unas 300 caras. Referencias: Silent Hill (1999), Signalis, la colección Haunted PS1. Sin estilo anime, sin detalle pintado a mano, sin texto. Formato 16:9.
+```
+
+Variantes:
+
+- Mismo acabado pintado que la primera imagen: reemplazar el párrafo de ESTILO por *"Estilo: ilustración pixel art de alta resolución estilo HD-2D, con texturas de píxeles visibles, grano y leve aberración de color, igual que la imagen de referencia."* y adjuntar la imagen diciendo *"misma composición, solo cambia lo que indico"*.
+- Estatua del puzzle de las dos rosas: cambiar *"que sostiene una rosa roja contra el pecho"* por *"con las dos manos abiertas hacia adelante, vacías"*.

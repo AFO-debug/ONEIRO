@@ -190,9 +190,8 @@ public class PauseRoom : MonoBehaviour
         roomCamera.fieldOfView = 60f;
         roomCamera.depth = 98f;
 
-        // También aquí eres pixel art, mirando a la cámara del cuarto
-        PixelBillboard billboard = avatar.gameObject.AddComponent<PixelBillboard>();
-        billboard.ViewCamera = roomCamera;
+        // También aquí casi no existes: solo el corazón, la distorsión y las huellas
+        avatar.gameObject.AddComponent<InvisibleProtagonist>();
 
         SetLayerRecursively(stage, RoomLayer);
         stage.gameObject.SetActive(false);

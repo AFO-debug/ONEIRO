@@ -28,9 +28,9 @@ public static class GameBootstrap
         {
             if (player.GetComponent<PlayerInteractor>() == null) player.AddComponent<PlayerInteractor>(); // Añade también Inventory
             if (player.GetComponent<FocusController>() == null) player.AddComponent<FocusController>();
-            if (player.GetComponent<PlayerHealth>() == null) player.AddComponent<PlayerHealth>(); // Añade también Health
             if (player.GetComponent<PlayerLook>() == null) player.AddComponent<PlayerLook>();
-            if (player.GetComponent<PixelBillboard>() == null) player.AddComponent<PixelBillboard>(); // El protagonista en pixel art
+            if (player.GetComponent<InvisibleProtagonist>() == null) player.AddComponent<InvisibleProtagonist>(); // Casi no existe: casi no se ve
+            PlaceAtArrival(player);
         }
 
         if (Object.FindObjectOfType<InventoryUI>() == null)
@@ -42,5 +42,22 @@ public static class GameBootstrap
         {
             new GameObject("PauseRoom").AddComponent<PauseRoom>();
         }
+    }
+
+    // Si llegaste cruzando un marco, apareces frente al marco de este lado
+    private static void PlaceAtArrival(GameObject player)
+    {
+        string arrival = PortalFrame.PendingArrival;
+        PortalFrame.PendingArrival = null;
+        if (string.IsNullOrEmpty(arrival)) return;
+
+        GameObject point = GameObject.Find(arrival);
+        if (point == null) return;
+
+        // El CharacterController pisa la posición si está activo mientras se mueve a mano
+        CharacterController controller = player.GetComponent<CharacterController>();
+        if (controller != null) controller.enabled = false;
+        player.transform.SetPositionAndRotation(point.transform.position + Vector3.up * 1.05f, point.transform.rotation);
+        if (controller != null) controller.enabled = true;
     }
 }
