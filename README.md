@@ -1,4 +1,3 @@
-```md
 # ONEIRO
 
 Psychological survival horror game inspired by dreams, identity, and the fear of becoming human.
@@ -119,4 +118,3 @@ This repository contains:
 - experimental mechanics
 
 The project is currently under active conceptual development.
-```

@@ -1,4 +1,3 @@
-```gitignore
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -12,4 +11,3 @@ UserSettings/
 *.csproj
 *.unityproj
 *.sln
-```
