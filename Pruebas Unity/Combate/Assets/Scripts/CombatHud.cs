@@ -119,7 +119,7 @@ public class CombatHud : MonoBehaviour
         Vector2 center = new Vector2(Screen.width / 2f, Screen.height * 0.74f);
         for (int i = 0; i < 3; i++)
         {
-            Picture(disc, center + new Vector2((i - 1) * 34f, 118f) * scale, 16f * scale, i < finisher.Step ? Pink : new Color(1f, 1f, 1f, 0.35f));
+            Picture(disc, center + new Vector2((i - 1) * 34f, 142f) * scale, 16f * scale, i < finisher.Step ? Pink : new Color(1f, 1f, 1f, 0.35f));
         }
 
         if (finisher.PromptVisible)
