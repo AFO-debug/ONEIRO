@@ -10,6 +10,8 @@
 
 En el proyecto `Pruebas Unity/O.01`, menú **Oneiro > Construir nivel del corazón (Blender)**. Crea las escenas `NivelCorazon_1_Plaza`, `NivelCorazon_2_Camino` y `NivelCorazon_3_Iglesia` con materiales, colisiones, luces, niebla, portales y jugador.
 
+Para solo recorrerlo, sin peleas, está el proyecto aparte `Pruebas Unity/Mapa Corazon`. Lo llena `scripts/mapa_unity.py`, que lee el `.blend` guardado sin modificarlo.
+
 ## Provisional
 
 - Las distancias usan los números actuales de `ActionMovement.cs` (velocidad 6, salto 1.9, parpadeo 4.5 m).
