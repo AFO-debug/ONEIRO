@@ -23,7 +23,7 @@ public static class EyePlazaBuilder
     public const string ScenePath = "Assets/Scenes/PlazaDelOjo.unity";
     public const string ArrivalFromPath = "Llegada desde el camino";
 
-    private static readonly Vector3 FountainCenter = new Vector3(4f, 0f, 1f);
+    internal static readonly Vector3 FountainCenter = new Vector3(4f, 0f, 1f);
     private static readonly Vector3 FramePosition = new Vector3(10.5f, 0f, -2f);
     private static readonly Vector3 DestinationOrigin = new Vector3(0f, -400f, 0f);
     private const float FrameYaw = 57.5f;
@@ -81,7 +81,7 @@ public static class EyePlazaBuilder
 
     // ---------- La plaza flotando en la niebla ----------
 
-    private static void BuildPlaza()
+    internal static void BuildPlaza()
     {
         Box("Plaza", Root, new Vector3(1f, -0.25f, -1f), new Vector3(22f, 0.5f, 22f), Mat("Damero", Color.white, CheckerTexture(), 3.7f));
 
@@ -111,7 +111,7 @@ public static class EyePlazaBuilder
 
     // ---------- La casa: puerta rosa, farol, cuadro, escalera, balcón y banco ----------
 
-    private static void BuildHouse()
+    internal static void BuildHouse()
     {
         Transform house = Group("Casa de las rosas");
         Material stone = StoneMat();
@@ -171,7 +171,7 @@ public static class EyePlazaBuilder
 
     // ---------- El arco al fondo, por el que se ve el campo de rosas ----------
 
-    private static void BuildArchAndField()
+    internal static void BuildArchAndField()
     {
         Transform arch = Group("Arco");
         Material stone = StoneMat();
@@ -193,7 +193,7 @@ public static class EyePlazaBuilder
 
     // ---------- La fuente y la estatua encapuchada ----------
 
-    private static void BuildFountain(out GameObject heartPickup)
+    internal static void BuildFountain(out GameObject heartPickup)
     {
         Transform fountain = Group("Fuente");
         fountain.position = FountainCenter;
@@ -239,7 +239,7 @@ public static class EyePlazaBuilder
 
     // ---------- El marco dorado: un portal al camino del laberinto ----------
 
-    private static void BuildFrame()
+    internal static void BuildFrame()
     {
         GoldenFrame("Marco dorado", FramePosition, FrameYaw, DestinationOrigin, BuildDestination,
             RoseApproachBuilder.ScenePath, RoseApproachBuilder.ArrivalFromPlaza, ArrivalFromPath,
@@ -287,7 +287,7 @@ public static class EyePlazaBuilder
 
     // ---------- El cielo: el ojo, las nubes y las ruinas flotando ----------
 
-    private static void BuildSky()
+    internal static void BuildSky()
     {
         Transform sky = Group("Cielo");
         Vector3 plaza = new Vector3(1f, 2f, -1f);
