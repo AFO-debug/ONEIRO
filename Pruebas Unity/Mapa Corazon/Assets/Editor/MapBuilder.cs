@@ -148,6 +148,8 @@ public static class MapBuilder
         if (prefab == null) throw new FileNotFoundException($"Falta el modelo {model}.fbx en {Folder}/Modelos");
         GameObject instance = Object.Instantiate(prefab);
         instance.name = name;
+        // Unity importa estos FBX mirando hacia atrás (x y z con el signo cambiado): media vuelta los deja en su lugar
+        instance.transform.rotation = Quaternion.Euler(0f, 180f, 0f) * instance.transform.rotation;
         MeshRenderer[] renderers = instance.GetComponentsInChildren<MeshRenderer>();
         if (renderers.Length != expected) problems.Add($"{model}.fbx trajo {renderers.Length} piezas y se esperaban {expected}.");
         return renderers;
