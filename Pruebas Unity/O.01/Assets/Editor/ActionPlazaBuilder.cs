@@ -107,7 +107,7 @@ public static class ActionPlazaBuilder
         Shape("Raíz", parent, Frustum(6, 0.2f, 0.8f, 1.2f), top + Vector3.down * 1.7f, Quaternion.identity, Vector3.one, StoneMat());
     }
 
-    private static GameObject BuildPlayer()
+    internal static GameObject BuildPlayer()
     {
         GameObject player = Player(new Vector3(-2f, 1.05f, -7f), 20f, 6f);
         Object.DestroyImmediate(player.GetComponent<PlayerMovement>()); // Se cambia por ActionMovement
@@ -121,7 +121,7 @@ public static class ActionPlazaBuilder
         return player; // GameBootstrap le agrega el resto
     }
 
-    private static void BuildCamera(Transform player)
+    internal static void BuildCamera(Transform player)
     {
         GameObject go = new GameObject("Main Camera") { tag = "MainCamera" };
         Camera camera = go.AddComponent<Camera>();

@@ -1,0 +1,2216 @@
+{
+ "materiales": [
+  {
+   "nombre": "Agua",
+   "textura": "agua",
+   "tipo": "agua",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Azulejo",
+   "textura": "azulejo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Barro",
+   "textura": "barro",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Campo de rosas",
+   "textura": "campo_rosas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Ceramica",
+   "textura": "ceramica",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Cielo",
+   "textura": "cielo",
+   "tipo": "cielo",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Corteza",
+   "textura": "corteza",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Cuadro cielo",
+   "textura": "cuadro_cielo",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Damero",
+   "textura": "damero",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Dorado",
+   "textura": "dorado",
+   "tipo": "metal",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Esclera",
+   "textura": "esclera",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Espina",
+   "textura": "espina",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Estandarte azul",
+   "textura": "estandarte_azul",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Estandarte rojo",
+   "textura": "estandarte_rojo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Estandarte rosa",
+   "textura": "estandarte_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Hierba",
+   "textura": "hierba",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Hierro",
+   "textura": "hierro",
+   "tipo": "metal",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Hilo rojo",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    0.809,
+    0.152,
+    0.272
+   ]
+  },
+  {
+   "nombre": "Iris",
+   "textura": "iris",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Jugador",
+   "textura": "",
+   "tipo": "",
+   "color": [
+    0.152,
+    0.152,
+    0.172
+   ]
+  },
+  {
+   "nombre": "Libros",
+   "textura": "libros",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Losas",
+   "textura": "losas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Luz azul",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    0.485,
+    0.665,
+    1.0
+   ]
+  },
+  {
+   "nombre": "Luz blanca",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    1.0,
+    0.978,
+    0.964
+   ]
+  },
+  {
+   "nombre": "Luz calida",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    1.0,
+    0.809,
+    0.584
+   ]
+  },
+  {
+   "nombre": "Luz rosa",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    1.0,
+    0.424,
+    0.584
+   ]
+  },
+  {
+   "nombre": "Madera",
+   "textura": "madera",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Madera de la iglesia",
+   "textura": "madera_iglesia",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Madera oscura",
+   "textura": "madera_oscura",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Nube",
+   "textura": "nube",
+   "tipo": "nube",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Nube de la nave",
+   "textura": "nube",
+   "tipo": "nube",
+   "color": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  {
+   "nombre": "Nube exp",
+   "textura": "exp_nube",
+   "tipo": "nube",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Papel tapiz",
+   "textura": "papel_tapiz",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Peluche",
+   "textura": "peluche",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo azul",
+   "textura": "petalo_azul",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo lila",
+   "textura": "petalo_lila",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo negro",
+   "textura": "petalo_negro",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo rojo",
+   "textura": "petalo_rojo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo rosa",
+   "textura": "petalo_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra azul",
+   "textura": "piedra_azul",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra clara",
+   "textura": "piedra_clara",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra lavanda",
+   "textura": "piedra_lavanda",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra lisa",
+   "textura": "piedra_lisa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra rosa",
+   "textura": "piedra_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piel de sapo",
+   "textura": "piel_sapo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Pizarra",
+   "textura": "pizarra",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Porcelana",
+   "textura": "",
+   "tipo": "",
+   "color": [
+    0.936,
+    0.926,
+    0.955
+   ]
+  },
+  {
+   "nombre": "Puerta blanca",
+   "textura": "puerta_blanca",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Puerta encendida",
+   "textura": "",
+   "tipo": "luz",
+   "color": [
+    1.0,
+    0.68,
+    0.786
+   ]
+  },
+  {
+   "nombre": "Puerta rosa",
+   "textura": "puerta_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Roca",
+   "textura": "roca",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Roseton",
+   "textura": "roseton",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Seto",
+   "textura": "seto",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Seto con rosas",
+   "textura": "seto_rosas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Suelo de hospital",
+   "textura": "suelo_hospital",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tallo",
+   "textura": "tallo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tejas",
+   "textura": "tejas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tela",
+   "textura": "tela",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Terciopelo",
+   "textura": "terciopelo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tierra",
+   "textura": "tierra",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vacio",
+   "textura": "",
+   "tipo": "",
+   "color": [
+    0.112,
+    0.1,
+    0.143
+   ]
+  },
+  {
+   "nombre": "Ventana",
+   "textura": "ventana",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Ventana encendida",
+   "textura": "ventana_luz",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vidrio",
+   "textura": "vidrio",
+   "tipo": "alfa",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vista del marco",
+   "textura": "vista_marco",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vitral azul",
+   "textura": "vitral_azul",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vitral rosa",
+   "textura": "vitral_rosa",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "escenas": [
+  {
+   "nombre": "1 Plaza y alas",
+   "archivo": "NivelCorazon_1_Plaza",
+   "niebla": 0.0135,
+   "colorNiebla": [
+    0.8,
+    0.79,
+    0.87
+   ],
+   "ambiente": 1.0,
+   "modelos": [
+    "1a_Casa_de_las_rosas",
+    "1b_Pasillo_de_la_puerta_rosa",
+    "1c_Plaza",
+    "1d_Fuente",
+    "1e_Rosales_faroles_y_petalos",
+    "1f_Recorrido_de_saltos",
+    "1_Cielo",
+    "2a_Jardin_de_estatuas",
+    "2b_Invernadero",
+    "3a_Paso_entre_rosas",
+    "3b_Patio_de_espinas",
+    "3c_Cuarto_oscuro"
+   ],
+   "decoracion": [
+    "Cuadro del cielo",
+    "Casa - ventanas y adornos",
+    "Casa - tejado y torre",
+    "Pasillo - galería por fuera",
+    "Osito que mira la pared",
+    "Lámparas del pasillo",
+    "Plaza - borde roto",
+    "Zarzas del arco",
+    "Marco - lo que se ve al otro lado",
+    "Agua de la fuente",
+    "Rosas del pedestal",
+    "Manos en el agua",
+    "Rosales de la plaza",
+    "Hiedra de la casa",
+    "Pétalos en el suelo",
+    "Rosas gigantes",
+    "Brillo del recorrido",
+    "Cúpula del cielo",
+    "Ojo del cielo",
+    "Nubes del ojo",
+    "Nubes lejanas",
+    "Nube exp 1.3.q",
+    "Ruina flotante 1",
+    "Ruina flotante 2",
+    "Ruina flotante 3",
+    "Ruina flotante 4",
+    "Ruina flotante 5",
+    "Ruina flotante 6",
+    "Ruina flotante 7",
+    "Puente roto",
+    "Manos gigantes",
+    "Rosas azules gigantes",
+    "Rosales azules",
+    "Latido del miedo",
+    "Invernadero - cristales",
+    "Ventilador 1 - aspas (girar en Y)",
+    "Ventilador 2 - aspas (girar en Y)",
+    "Ventilador 3 - aspas (girar en Y)",
+    "Las cinco macetas",
+    "Rosa azul del altar",
+    "Latido de la tristeza",
+    "Enredaderas y jaulas",
+    "Rosas y costillas de espina",
+    "Columnas, torres y guirnaldas",
+    "Vitrales y setos del patio",
+    "Torres torcidas",
+    "Nudo - corazón de piedra",
+    "Rosales y pétalos del patio",
+    "Rosas rojas gigantes",
+    "Casa del apego - por fuera",
+    "Latido para el Hilo 1",
+    "Hilo del latido 1",
+    "Latido para el Hilo 2",
+    "Hilo del latido 2",
+    "Vigas e hilos",
+    "Muebles atados",
+    "Rosa roja sobre la mesa",
+    "Latido del apego"
+   ],
+   "sinNiebla": [
+    {
+     "nombre": "Ojo del cielo",
+     "cuanto": 0.62
+    },
+    {
+     "nombre": "Casa del apego - forro interior y abismo",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Escaleras y rellanos",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Latido para el Hilo 1",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Hilo del latido 1",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Latido para el Hilo 2",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Hilo del latido 2",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Vigas e hilos",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Muebles atados",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Rosa roja sobre la mesa",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Latido del apego",
+     "cuanto": 1.0
+    },
+    {
+     "nombre": "Marco de vuelta a la plaza (ala roja)",
+     "cuanto": 1.0
+    }
+   ],
+   "apoyos": [
+    {
+     "x": -82.5,
+     "y": 4.1,
+     "z": -8.2
+    },
+    {
+     "x": -86.1,
+     "y": 4.5,
+     "z": -9.6
+    },
+    {
+     "x": -91.8,
+     "y": 3.2,
+     "z": -7.7
+    },
+    {
+     "x": -2.0,
+     "y": 5.92,
+     "z": 87.6
+    },
+    {
+     "x": -9.7,
+     "y": 6.92,
+     "z": 85.625
+    }
+   ],
+   "luces": [
+    {
+     "nombre": "Luz del farol",
+     "posicion": [
+      -9.1,
+      2.6,
+      -6.5
+     ],
+     "color": [
+      1.0,
+      0.66,
+      0.36
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Lámpara del pasillo 1",
+     "posicion": [
+      -13.5,
+      2.55,
+      -8.0
+     ],
+     "color": [
+      1.0,
+      0.72,
+      0.46
+     ],
+     "intensidad": 0.81,
+     "alcance": 7.4
+    },
+    {
+     "nombre": "Lámpara del pasillo 2",
+     "posicion": [
+      -17.5,
+      2.55,
+      -8.0
+     ],
+     "color": [
+      1.0,
+      0.72,
+      0.46
+     ],
+     "intensidad": 0.81,
+     "alcance": 7.4
+    },
+    {
+     "nombre": "Ventanas del pasillo",
+     "posicion": [
+      -23.0,
+      1.9,
+      -8.6
+     ],
+     "color": [
+      0.86,
+      0.9,
+      1.0
+     ],
+     "intensidad": 0.83,
+     "alcance": 7.7
+    },
+    {
+     "nombre": "Brillo del marco",
+     "posicion": [
+      9.4,
+      1.8,
+      -2.9
+     ],
+     "color": [
+      0.8,
+      0.86,
+      1.0
+     ],
+     "intensidad": 0.87,
+     "alcance": 8.3
+    },
+    {
+     "nombre": "Luz de farol 1",
+     "posicion": [
+      -6.7826,
+      2.798,
+      7.1879
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.9,
+     "alcance": 8.6
+    },
+    {
+     "nombre": "Luz de farol 2",
+     "posicion": [
+      10.6174,
+      2.798,
+      -8.3879
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.9,
+     "alcance": 8.6
+    },
+    {
+     "nombre": "Luz de farol 3",
+     "posicion": [
+      -2.89,
+      2.798,
+      -10.7631
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.9,
+     "alcance": 8.6
+    },
+    {
+     "nombre": "Luz del jardín 1",
+     "posicion": [
+      -29.29,
+      2.604,
+      -9.6631
+     ],
+     "color": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "intensidad": 0.92,
+     "alcance": 8.9
+    },
+    {
+     "nombre": "Luz del jardín 2",
+     "posicion": [
+      -41.5826,
+      2.604,
+      -5.8121
+     ],
+     "color": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "intensidad": 0.92,
+     "alcance": 8.9
+    },
+    {
+     "nombre": "Luz del jardín 3",
+     "posicion": [
+      -51.8,
+      2.604,
+      -9.78
+     ],
+     "color": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "intensidad": 0.92,
+     "alcance": 8.9
+    },
+    {
+     "nombre": "Luz del jardín 4",
+     "posicion": [
+      -66.6,
+      2.604,
+      -4.82
+     ],
+     "color": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "intensidad": 0.92,
+     "alcance": 8.9
+    },
+    {
+     "nombre": "Luz del latido del miedo",
+     "posicion": [
+      -35.0,
+      3.1,
+      -8.0
+     ],
+     "color": [
+      0.45,
+      0.6,
+      1.0
+     ],
+     "intensidad": 1.01,
+     "alcance": 10.0
+    },
+    {
+     "nombre": "Luz lechosa del altar",
+     "posicion": [
+      -96.0,
+      10.0,
+      -8.0
+     ],
+     "color": [
+      0.8,
+      0.88,
+      1.0
+     ],
+     "intensidad": 1.4,
+     "alcance": 15.3
+    },
+    {
+     "nombre": "Luz lechosa de la entrada",
+     "posicion": [
+      -76.0,
+      10.0,
+      -8.0
+     ],
+     "color": [
+      0.85,
+      0.9,
+      1.0
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Latido del nudo",
+     "posicion": [
+      -5.0,
+      3.4,
+      42.6
+     ],
+     "color": [
+      1.0,
+      0.25,
+      0.35
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Brasa 1",
+     "posicion": [
+      4.5756,
+      2.4,
+      53.0348
+     ],
+     "color": [
+      1.0,
+      0.45,
+      0.4
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Brasa 2",
+     "posicion": [
+      -14.5756,
+      2.4,
+      53.0348
+     ],
+     "color": [
+      1.0,
+      0.45,
+      0.4
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Brasa 3",
+     "posicion": [
+      -14.5756,
+      2.4,
+      36.9652
+     ],
+     "color": [
+      1.0,
+      0.45,
+      0.4
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Brasa 4",
+     "posicion": [
+      4.5756,
+      2.4,
+      36.9652
+     ],
+     "color": [
+      1.0,
+      0.45,
+      0.4
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Luz del latido 1",
+     "posicion": [
+      -2.0,
+      11.12,
+      87.6
+     ],
+     "color": [
+      1.0,
+      0.22,
+      0.32
+     ],
+     "intensidad": 1.18,
+     "alcance": 12.3
+    },
+    {
+     "nombre": "Luz del latido 2",
+     "posicion": [
+      -9.8,
+      12.32,
+      85.6
+     ],
+     "color": [
+      1.0,
+      0.22,
+      0.32
+     ],
+     "intensidad": 1.18,
+     "alcance": 12.3
+    },
+    {
+     "nombre": "Velas 1",
+     "posicion": [
+      -10.6,
+      1.6,
+      74.4
+     ],
+     "color": [
+      1.0,
+      0.6,
+      0.32
+     ],
+     "intensidad": 0.99,
+     "alcance": 9.8
+    },
+    {
+     "nombre": "Velas 2",
+     "posicion": [
+      -8.4,
+      12.76,
+      101.6
+     ],
+     "color": [
+      1.0,
+      0.6,
+      0.32
+     ],
+     "intensidad": 0.99,
+     "alcance": 9.8
+    },
+    {
+     "nombre": "Velas 3",
+     "posicion": [
+      -1.6,
+      12.76,
+      101.6
+     ],
+     "color": [
+      1.0,
+      0.6,
+      0.32
+     ],
+     "intensidad": 0.99,
+     "alcance": 9.8
+    },
+    {
+     "nombre": "Luz de la rosa roja",
+     "posicion": [
+      -5.0,
+      14.76,
+      99.0
+     ],
+     "color": [
+      1.0,
+      0.3,
+      0.35
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Rendija del techo",
+     "posicion": [
+      -5.0,
+      23.0,
+      86.0
+     ],
+     "color": [
+      0.5,
+      0.55,
+      0.9
+     ],
+     "intensidad": 1.93,
+     "alcance": 22.2
+    },
+    {
+     "nombre": "Luz del latido del apego",
+     "posicion": [
+      1.6,
+      6.32,
+      79.8
+     ],
+     "color": [
+      1.0,
+      0.3,
+      0.4
+     ],
+     "intensidad": 1.01,
+     "alcance": 10.0
+    },
+    {
+     "nombre": "Luz azul de la entrada",
+     "posicion": [
+      -5.0,
+      6.0,
+      72.0
+     ],
+     "color": [
+      0.55,
+      0.6,
+      0.95
+     ],
+     "intensidad": 1.17,
+     "alcance": 12.2
+    }
+   ],
+   "puntos": [
+    {
+     "nombre": "INICIO jugador",
+     "posicion": [
+      -2.0,
+      0.0,
+      -7.0
+     ],
+     "giro": 20.0,
+     "radio": 1.8
+    },
+    {
+     "nombre": "ROSA AZUL en la estatua",
+     "posicion": [
+      3.2,
+      5.0,
+      0.1
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ROSA ROJA en la estatua",
+     "posicion": [
+      4.0,
+      5.0,
+      -0.3
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "PORTAL marco dorado",
+     "posicion": [
+      10.5,
+      1.7,
+      -2.0
+     ],
+     "giro": 57.5,
+     "radio": 1.1
+    },
+    {
+     "nombre": "PELEA plaza",
+     "posicion": [
+      -2.0,
+      1.0,
+      -3.0
+     ],
+     "giro": -0.0,
+     "radio": 4.5
+    },
+    {
+     "nombre": "ENEMIGO plaza 1",
+     "posicion": [
+      -3.0,
+      0.1,
+      3.0
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ENEMIGO plaza 2",
+     "posicion": [
+      8.0,
+      0.1,
+      -8.5
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ENEMIGO plaza 3",
+     "posicion": [
+      -6.5,
+      0.1,
+      -8.0
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "LATIDO del miedo (Parpadeo)",
+     "posicion": [
+      -35.0,
+      2.7,
+      -8.0
+     ],
+     "giro": -0.0,
+     "radio": 0.4
+    },
+    {
+     "nombre": "VIENTO 1",
+     "posicion": [
+      -79.5,
+      6.4,
+      -15.6
+     ],
+     "giro": 180.0,
+     "radio": 4.0
+    },
+    {
+     "nombre": "VIENTO 2",
+     "posicion": [
+      -86.0,
+      6.4,
+      -0.4
+     ],
+     "giro": -0.0,
+     "radio": 4.0
+    },
+    {
+     "nombre": "VIENTO 3",
+     "posicion": [
+      -90.0,
+      6.4,
+      -15.6
+     ],
+     "giro": 180.0,
+     "radio": 4.0
+    },
+    {
+     "nombre": "ROSA AZUL",
+     "posicion": [
+      -98.2,
+      4.4,
+      -8.0
+     ],
+     "giro": -0.0,
+     "radio": 0.5
+    },
+    {
+     "nombre": "LATIDO de la tristeza (Caída lenta)",
+     "posicion": [
+      -75.0,
+      3.4,
+      -8.0
+     ],
+     "giro": -0.0,
+     "radio": 0.4
+    },
+    {
+     "nombre": "PORTAL ala azul a la plaza",
+     "posicion": [
+      -97.6,
+      3.7,
+      -16.2
+     ],
+     "giro": -0.0,
+     "radio": 1.1
+    },
+    {
+     "nombre": "PELEA altar (La marchita)",
+     "posicion": [
+      -95.0,
+      3.0,
+      -8.0
+     ],
+     "giro": -0.0,
+     "radio": 3.0
+    },
+    {
+     "nombre": "PELEA patio (La espinada)",
+     "posicion": [
+      -5.0,
+      1.0,
+      45.0
+     ],
+     "giro": -0.0,
+     "radio": 12.0
+    },
+    {
+     "nombre": "ENEMIGO patio 1",
+     "posicion": [
+      -5.0,
+      0.1,
+      53.0
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ENEMIGO patio 2",
+     "posicion": [
+      -12.5175,
+      0.1,
+      42.2638
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ENEMIGO patio 3",
+     "posicion": [
+      2.5175,
+      0.1,
+      42.2638
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "LATIDO de la ira (Golpe pesado)",
+     "posicion": [
+      -5.0,
+      1.2,
+      41.4
+     ],
+     "giro": -0.0,
+     "radio": 0.4
+    },
+    {
+     "nombre": "GANCHO 1",
+     "posicion": [
+      -2.0,
+      11.12,
+      87.6
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "GANCHO 2",
+     "posicion": [
+      -9.8,
+      12.32,
+      85.6
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    },
+    {
+     "nombre": "ROSA ROJA",
+     "posicion": [
+      -5.0,
+      13.26,
+      99.6
+     ],
+     "giro": -0.0,
+     "radio": 0.5
+    },
+    {
+     "nombre": "LATIDO del apego (Hilo)",
+     "posicion": [
+      1.6,
+      5.72,
+      79.8
+     ],
+     "giro": -0.0,
+     "radio": 0.4
+    },
+    {
+     "nombre": "PORTAL ala roja a la plaza",
+     "posicion": [
+      -5.0,
+      13.46,
+      103.4
+     ],
+     "giro": -0.0,
+     "radio": 1.1
+    }
+   ]
+  },
+  {
+   "nombre": "2 Camino y laberinto",
+   "archivo": "NivelCorazon_2_Camino",
+   "niebla": 0.0085,
+   "colorNiebla": [
+    0.8,
+    0.79,
+    0.87
+   ],
+   "ambiente": 1.0,
+   "modelos": [
+    "4a_Camino_de_rosas",
+    "4b_Rosales",
+    "4c_Laberinto",
+    "4d_Iglesia_por_fuera",
+    "4_Cielo"
+   ],
+   "decoracion": [
+    "Rosales tramo 1",
+    "Rosales tramo 2",
+    "Rosales tramo 3",
+    "Rosales tramo 4",
+    "Rosales tramo 5",
+    "Rosales tramo 6",
+    "Pétalos del camino",
+    "Espinas sobre el camino",
+    "Rosas gigantes del camino",
+    "Costillas de espina",
+    "Pétalos del laberinto",
+    "Iglesia - vitrales, puerta y dorados",
+    "Iglesia - zarzas y rosas",
+    "Rosales de la iglesia",
+    "Cúpula del cielo.001",
+    "Ojo del cielo.001",
+    "Nubes del ojo.001",
+    "Nubes lejanas.001",
+    "Nube exp 1.3.q.001",
+    "Ruina flotante 1.001",
+    "Ruina flotante 2.001",
+    "Ruina flotante 3.001",
+    "Ruina flotante 4.001",
+    "Ruina flotante 5.001",
+    "Ruina flotante 6.001",
+    "Ruina flotante 7.001",
+    "Ruina flotante 8"
+   ],
+   "sinNiebla": [
+    {
+     "nombre": "Ojo del cielo.001",
+     "cuanto": 0.72
+    }
+   ],
+   "apoyos": [],
+   "luces": [
+    {
+     "nombre": "Brillo del marco (camino)",
+     "posicion": [
+      0.0,
+      2.0,
+      -1.2
+     ],
+     "color": [
+      1.0,
+      0.85,
+      0.6
+     ],
+     "intensidad": 0.87,
+     "alcance": 8.3
+    },
+    {
+     "nombre": "Luz del camino 1",
+     "posicion": [
+      1.98,
+      2.701,
+      9.0
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.95,
+     "alcance": 9.2
+    },
+    {
+     "nombre": "Luz del camino 2",
+     "posicion": [
+      -1.98,
+      2.701,
+      31.0
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.9,
+     "alcance": 8.7
+    },
+    {
+     "nombre": "Luz del camino 3",
+     "posicion": [
+      1.98,
+      2.701,
+      45.0
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.86,
+     "alcance": 8.0
+    },
+    {
+     "nombre": "Luz del camino 4",
+     "posicion": [
+      -1.98,
+      2.701,
+      57.0
+     ],
+     "color": [
+      1.0,
+      0.7,
+      0.42
+     ],
+     "intensidad": 0.8,
+     "alcance": 7.3
+    },
+    {
+     "nombre": "Último farol encendido",
+     "posicion": [
+      -0.7251,
+      2.41,
+      137.8015
+     ],
+     "color": [
+      1.0,
+      0.66,
+      0.4
+     ],
+     "intensidad": 0.9,
+     "alcance": 8.6
+    },
+    {
+     "nombre": "Luz de la puerta",
+     "posicion": [
+      0.0,
+      5.0,
+      161.0
+     ],
+     "color": [
+      1.0,
+      0.5,
+      0.64
+     ],
+     "intensidad": 2.05,
+     "alcance": 23.8
+    },
+    {
+     "nombre": "Luz del rosetón",
+     "posicion": [
+      0.0,
+      18.0,
+      160.0
+     ],
+     "color": [
+      1.0,
+      0.55,
+      0.7
+     ],
+     "intensidad": 2.16,
+     "alcance": 25.3
+    }
+   ],
+   "puntos": [
+    {
+     "nombre": "PORTAL a la plaza",
+     "posicion": [
+      0.0,
+      1.7,
+      -2.0
+     ],
+     "giro": 180.0,
+     "radio": 1.1
+    },
+    {
+     "nombre": "INICIO jugador (camino)",
+     "posicion": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "giro": -0.0,
+     "radio": 1.8
+    },
+    {
+     "nombre": "PERSEGUIDOR El Remanente aparece aquí",
+     "posicion": [
+      0.0,
+      0.0,
+      60.0
+     ],
+     "giro": -0.0,
+     "radio": 1.0
+    },
+    {
+     "nombre": "PIVOTE iglesia (encoge al acercarte)",
+     "posicion": [
+      0.0,
+      0.0,
+      165.0
+     ],
+     "giro": -0.0,
+     "radio": 3.0
+    },
+    {
+     "nombre": "PORTAL puerta de la iglesia",
+     "posicion": [
+      0.0,
+      1.2,
+      163.5
+     ],
+     "giro": -0.0,
+     "radio": 1.1
+    }
+   ]
+  },
+  {
+   "nombre": "3 Iglesia por dentro",
+   "archivo": "NivelCorazon_3_Iglesia",
+   "niebla": 0.012,
+   "colorNiebla": [
+    0.59,
+    0.54,
+    0.69
+   ],
+   "ambiente": 0.62,
+   "modelos": [
+    "5a_Nave",
+    "5b_Cuartos_que_no_deberian_estar",
+    "5c_Travesia",
+    "5d_Arena_y_altar_del_sapo"
+   ],
+   "decoracion": [
+    "Vitrales de la nave",
+    "Nervios y arcos",
+    "Rosetón y rosas",
+    "Bancos hundidos",
+    "Niebla de la nave",
+    "Candelabros y lámparas",
+    "Latido para el Hilo (iglesia)",
+    "Hilo del latido (iglesia)",
+    "Escaleras colgadas y escombros",
+    "Velas y espinas de la arena",
+    "Cojín, velas y rosas del altar",
+    "El sapo",
+    "El corazón",
+    "Halo, estatuas y rosas gigantes",
+    "Pétalos de la iglesia"
+   ],
+   "sinNiebla": [],
+   "apoyos": [
+    {
+     "x": 5.6,
+     "y": 3.5,
+     "z": 46.8
+    },
+    {
+     "x": 7.1,
+     "y": 3.6,
+     "z": 54.7
+    }
+   ],
+   "luces": [
+    {
+     "nombre": "Lámpara de la nave 9",
+     "posicion": [
+      0.0,
+      12.0,
+      9.0
+     ],
+     "color": [
+      1.0,
+      0.68,
+      0.42
+     ],
+     "intensidad": 1.8,
+     "alcance": 20.5
+    },
+    {
+     "nombre": "Lámpara de la nave 23",
+     "posicion": [
+      0.0,
+      12.0,
+      23.0
+     ],
+     "color": [
+      1.0,
+      0.68,
+      0.42
+     ],
+     "intensidad": 1.8,
+     "alcance": 20.5
+    },
+    {
+     "nombre": "Lámpara de la nave 41",
+     "posicion": [
+      0.0,
+      15.0,
+      41.0
+     ],
+     "color": [
+      1.0,
+      0.68,
+      0.42
+     ],
+     "intensidad": 1.8,
+     "alcance": 20.5
+    },
+    {
+     "nombre": "Lámpara de la nave 57",
+     "posicion": [
+      0.0,
+      15.0,
+      57.0
+     ],
+     "color": [
+      1.0,
+      0.68,
+      0.42
+     ],
+     "intensidad": 1.8,
+     "alcance": 20.5
+    },
+    {
+     "nombre": "Luz de los vitrales 1",
+     "posicion": [
+      0.0,
+      25.0,
+      20.0
+     ],
+     "color": [
+      0.62,
+      0.7,
+      1.0
+     ],
+     "intensidad": 2.6,
+     "alcance": 34
+    },
+    {
+     "nombre": "Luz de los vitrales 2",
+     "posicion": [
+      0.0,
+      25.0,
+      48.0
+     ],
+     "color": [
+      1.0,
+      0.62,
+      0.8
+     ],
+     "intensidad": 2.6,
+     "alcance": 34
+    },
+    {
+     "nombre": "Luz de los vitrales 3",
+     "posicion": [
+      0.0,
+      25.0,
+      76.0
+     ],
+     "color": [
+      0.62,
+      0.7,
+      1.0
+     ],
+     "intensidad": 2.6,
+     "alcance": 34
+    },
+    {
+     "nombre": "Luz de los vitrales 4",
+     "posicion": [
+      0.0,
+      25.0,
+      100.0
+     ],
+     "color": [
+      1.0,
+      0.62,
+      0.8
+     ],
+     "intensidad": 2.6,
+     "alcance": 34
+    },
+    {
+     "nombre": "Luz de la cocina",
+     "posicion": [
+      -19.8,
+      2.6,
+      20.0
+     ],
+     "color": [
+      1.0,
+      0.72,
+      0.42
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Luz del hospital 1",
+     "posicion": [
+      18.8,
+      4.6,
+      28.0
+     ],
+     "color": [
+      0.85,
+      0.94,
+      1.0
+     ],
+     "intensidad": 1.2,
+     "alcance": 12.5
+    },
+    {
+     "nombre": "Luz del hospital 2",
+     "posicion": [
+      27.8,
+      4.6,
+      28.0
+     ],
+     "color": [
+      0.85,
+      0.94,
+      1.0
+     ],
+     "intensidad": 1.2,
+     "alcance": 12.5
+    },
+    {
+     "nombre": "Luz del hospital 3",
+     "posicion": [
+      36.8,
+      4.6,
+      28.0
+     ],
+     "color": [
+      0.85,
+      0.94,
+      1.0
+     ],
+     "intensidad": 1.2,
+     "alcance": 12.5
+    },
+    {
+     "nombre": "Luz del aula",
+     "posicion": [
+      -20.8,
+      7.1,
+      44.0
+     ],
+     "color": [
+      0.8,
+      0.86,
+      1.0
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Luz de luna",
+     "posicion": [
+      21.8,
+      7.1,
+      50.8
+     ],
+     "color": [
+      0.75,
+      0.84,
+      1.0
+     ],
+     "intensidad": 1.17,
+     "alcance": 12.2
+    },
+    {
+     "nombre": "Luz del latido (iglesia)",
+     "posicion": [
+      5.6,
+      9.8,
+      46.2
+     ],
+     "color": [
+      1.0,
+      0.22,
+      0.32
+     ],
+     "intensidad": 1.4,
+     "alcance": 15.3
+    },
+    {
+     "nombre": "Luz sagrada del sapo",
+     "posicion": [
+      0.0,
+      12.29,
+      100.6
+     ],
+     "color": [
+      1.0,
+      0.86,
+      0.72
+     ],
+     "intensidad": 1.8,
+     "alcance": 20.5
+    },
+    {
+     "nombre": "Brillo del corazón",
+     "posicion": [
+      0.0,
+      8.79,
+      101.6
+     ],
+     "color": [
+      1.0,
+      0.3,
+      0.42
+     ],
+     "intensidad": 0.87,
+     "alcance": 8.3
+    },
+    {
+     "nombre": "Luz del rosetón (dentro)",
+     "posicion": [
+      0.0,
+      20.0,
+      106.0
+     ],
+     "color": [
+      1.0,
+      0.66,
+      0.84
+     ],
+     "intensidad": 2.6,
+     "alcance": 34
+    },
+    {
+     "nombre": "Velas de la arena 1",
+     "posicion": [
+      9.9607,
+      7.0,
+      85.6254
+     ],
+     "color": [
+      1.0,
+      0.58,
+      0.34
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Velas de la arena 2",
+     "posicion": [
+      -3.6254,
+      7.0,
+      91.9607
+     ],
+     "color": [
+      1.0,
+      0.58,
+      0.34
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Velas de la arena 3",
+     "posicion": [
+      -9.9607,
+      7.0,
+      78.3746
+     ],
+     "color": [
+      1.0,
+      0.58,
+      0.34
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    },
+    {
+     "nombre": "Velas de la arena 4",
+     "posicion": [
+      3.6254,
+      7.0,
+      72.0393
+     ],
+     "color": [
+      1.0,
+      0.58,
+      0.34
+     ],
+     "intensidad": 1.22,
+     "alcance": 12.9
+    }
+   ],
+   "puntos": [
+    {
+     "nombre": "ESPEJO (muestra el laboratorio 2 segundos)",
+     "posicion": [
+      11.0,
+      1.6,
+      12.0
+     ],
+     "giro": -0.0,
+     "radio": 1.0
+    },
+    {
+     "nombre": "INICIO jugador (iglesia)",
+     "posicion": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "giro": -0.0,
+     "radio": 1.8
+    },
+    {
+     "nombre": "GANCHO iglesia",
+     "posicion": [
+      5.6,
+      10.0,
+      46.4
+     ],
+     "giro": -0.0,
+     "radio": 0.7
+    },
+    {
+     "nombre": "VIENTO iglesia",
+     "posicion": [
+      8.0,
+      0.0,
+      54.0
+     ],
+     "giro": -0.0,
+     "radio": 4.0
+    },
+    {
+     "nombre": "JEFE El Remanente",
+     "posicion": [
+      0.0,
+      4.0,
+      86.0
+     ],
+     "giro": -0.0,
+     "radio": 1.4
+    },
+    {
+     "nombre": "PELEA arena final",
+     "posicion": [
+      0.0,
+      5.0,
+      82.0
+     ],
+     "giro": -0.0,
+     "radio": 9.0
+    },
+    {
+     "nombre": "EL CORAZÓN lo da el sapo",
+     "posicion": [
+      0.0,
+      7.79,
+      102.0
+     ],
+     "giro": -0.0,
+     "radio": 0.6
+    }
+   ]
+  }
+ ]
+}
