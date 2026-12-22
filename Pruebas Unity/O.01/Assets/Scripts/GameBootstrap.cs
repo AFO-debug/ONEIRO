@@ -28,7 +28,8 @@ public static class GameBootstrap
         {
             if (player.GetComponent<PlayerInteractor>() == null) player.AddComponent<PlayerInteractor>(); // Añade también Inventory
             if (player.GetComponent<FocusController>() == null) player.AddComponent<FocusController>();
-            if (player.GetComponent<PlayerLook>() == null) player.AddComponent<PlayerLook>();
+            // Mirar en primera persona es para las cámaras fijas; en acción la cámara ya sigue al jugador
+            if (player.GetComponent<PlayerLook>() == null && player.GetComponent<ActionMovement>() == null) player.AddComponent<PlayerLook>();
             if (player.GetComponent<InvisibleProtagonist>() == null) player.AddComponent<InvisibleProtagonist>(); // Casi no existe: casi no se ve
             PlaceAtArrival(player);
         }

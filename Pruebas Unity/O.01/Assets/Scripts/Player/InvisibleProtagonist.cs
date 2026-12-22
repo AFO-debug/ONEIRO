@@ -8,6 +8,7 @@ using UnityEngine;
 // - su sombra sí existe, y deja huellas que se desvanecen.
 // Se nota más al moverse, al enfocar (F) y con cada latido que lleva en el
 // inventario. Con el Corazón, su cuerpo aparece por completo.
+// En las escenas de acción se nota según su existencia y late con el pulso (Existence, PulseClock).
 // Va en el Player (GameBootstrap lo añade solo).
 public class InvisibleProtagonist : MonoBehaviour
 {
@@ -46,6 +47,8 @@ public class InvisibleProtagonist : MonoBehaviour
     private MaterialPropertyBlock block;
     private Inventory inventory;
     private FocusController focus;
+    private Existence existence;
+    private PulseClock pulseClock;
 
     private Vector3 center;
     private float halfHeight = 1f;
@@ -79,6 +82,8 @@ public class InvisibleProtagonist : MonoBehaviour
         CreateEyes();
         CreateFootprintRoot();
 
+        existence = GetComponent<Existence>();
+        pulseClock = GetComponent<PulseClock>();
         inventory = GetComponent<Inventory>();
         if (inventory != null) inventory.Changed += CountItems;
         CountItems();
@@ -237,8 +242,15 @@ public class InvisibleProtagonist : MonoBehaviour
 
         float target = baseVisibility + perBeat * beats + movingBoost * moveAmount + (focusing ? focusBoost : 0f);
         target = hasHeart ? 1f : Mathf.Min(maxWithoutHeart, target);
+        float shown = hasHeart ? 1f : 0f;
+        if (existence != null && !hasHeart)
+        {
+            // Cuánto existes es cuánto se te ve
+            target = Mathf.Min(1f, Mathf.Lerp(0.2f, 1f, existence.Normalized) + (focusing ? focusBoost : 0f));
+            shown = existence.Normalized * 0.9f;
+        }
         visibility = Mathf.MoveTowards(visibility, target, dt * 1.5f);
-        reveal = Mathf.MoveTowards(reveal, hasHeart ? 1f : 0f, dt * 0.5f); // El cuerpo aparece despacio
+        reveal = Mathf.MoveTowards(reveal, shown, dt * 0.5f); // El cuerpo aparece despacio
 
         if (bodyMaterial != null)
         {
@@ -255,7 +267,7 @@ public class InvisibleProtagonist : MonoBehaviour
     private void UpdateHeart()
     {
         float period = Mathf.Lerp(1.1f, 0.8f, beats / 4f);
-        float t = Mathf.Repeat(Time.unscaledTime, period) / period;
+        float t = pulseClock != null ? pulseClock.Phase : Mathf.Repeat(Time.unscaledTime, period) / period;
         float first = Mathf.Exp(-Mathf.Pow(t / 0.06f, 2f));
         float second = Mathf.Exp(-Mathf.Pow((t - 0.25f) / 0.07f, 2f)) * 0.6f;
         float pulse = first + second;
