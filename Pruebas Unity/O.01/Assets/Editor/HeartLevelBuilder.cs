@@ -156,6 +156,8 @@ public static class HeartLevelBuilder
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{Folder}/Modelos/{model}.fbx");
             GameObject instance = Object.Instantiate(prefab, Root);
+            // Unity importa estos FBX mirando hacia atrás (x y z con el signo cambiado): media vuelta los deja en su lugar
+            instance.transform.RotateAround(Vector3.zero, Vector3.up, 180f);
             instance.name = model.Replace('_', ' ');
 
             foreach (MeshRenderer renderer in instance.GetComponentsInChildren<MeshRenderer>())
