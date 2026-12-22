@@ -18,7 +18,7 @@ def disco(g, r0, r1, m, z, n=72, onda=0):
 def hacer():
     s = escena('Claro', .009, cielo=True); z = Zona('Claro', s)
     g = Malla(); isla(g, ovalo(0, 0, 37, 37, 40, .03), 26, 'Hierba', picos=7); z.obj('Suelo', g)
-    g = Malla(); disco(g, 0, 8.2, 'Damero', .02); disco(g, 8.2, 9.0, 'Piedra clara', .035); disco(g, 9.0, 13.5, 'Losas', .02, onda=.05)
+    g = Malla(); disco(g, 0, 8.2, 'Damero', .02); disco(g, 8.2, 9.15, 'Piedra clara', .035); disco(g, 8.65, 13.5, 'Losas', .02, onda=.05)
     for a in range(0, 360, 60): g.poner(Malla().caja((0, 0, .012), (R(8, 11), 2.4, .03), 'Losas'), TRS(en(a+10, 17.5), (0, 0, a+10)))
     z.obj('Plaza del claro', g, None, False)
     # el borde: ruinas bajas, columnas, zarzas y estatuas; se ve el cielo por todos lados
