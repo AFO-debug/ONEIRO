@@ -9,7 +9,7 @@ from modelo import RAIZ
 UNITY = os.path.join(os.path.dirname(os.path.dirname(RAIZ)), 'Pruebas Unity', 'Combate', 'Assets', 'Modelos')
 
 def exportar(quien):
-    addon_utils.enable('io_scene_fbx'); bpy.ops.wm.open_mainfile(filepath=os.path.join(RAIZ, quien+'.blend')); esq = bpy.data.objects['Esqueleto']; s = bpy.context.scene; s.render.fps = animar.FPS
+    addon_utils.enable('io_scene_fbx'); bpy.ops.wm.open_mainfile(filepath=os.path.join(RAIZ, quien+'.blend')); esq = bpy.data.objects['Esqueleto']; s = bpy.context.scene; s.render.fps = animar.FPS*animar.FINO
     for a in list(bpy.data.actions): bpy.data.actions.remove(a)
     ocultas = animar.en_mano() if quien == 'Sujeto' else None; fin = 0; prueba = {}
     for n, c in clips.CLIPS[quien].items():
@@ -17,7 +17,7 @@ def exportar(quien):
         if av and max(av) > .06: print('aviso:', n, 'la mano izquierda se separa', round(max(av), 3), 'm')
         for i in range(1, len(cs)):   # nada debe saltar de un cuadro al siguiente
             d = max(np.linalg.norm(cs[i].p[h]-cs[i-1].p[h]) for h in ('cadera', 'cabeza', 'mano.R', 'mano.L', 'pie.R', 'pie.L'))
-            if d > .55: print('aviso: salto en', n, i, round(d, 2))
+            if d > .55/animar.FINO: print('aviso: salto en', n, i/animar.FINO, round(d, 2))
         if c.bucle:
             d = max(np.linalg.norm(cs[0].p[h]-cs[-1].p[h]) for h in cs[0].p)
             if d > .06: print('aviso: el bucle', n, 'no cierra', round(d, 3))
@@ -26,7 +26,7 @@ def exportar(quien):
     bpy.ops.export_scene.fbx(filepath=f, use_selection=True, object_types={'ARMATURE', 'MESH'}, axis_forward='-Z', axis_up='Y', apply_scale_options='FBX_SCALE_ALL', add_leaf_bones=False, mesh_smooth_type='OFF', use_tspace=False, bake_anim=True, bake_anim_use_all_bones=True,
         bake_anim_use_nla_strips=False, bake_anim_use_all_actions=True, bake_anim_force_startend_keying=True, bake_anim_simplify_factor=0, path_mode='STRIP')
     # comprobación: abrir el FBX y medir
-    bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('io_scene_fbx'); bpy.context.scene.render.fps = animar.FPS; bpy.ops.import_scene.fbx(filepath=f, automatic_bone_orientation=False); esq = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); peor = 0; faltan = []
+    bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('io_scene_fbx'); bpy.context.scene.render.fps = animar.FPS*animar.FINO; bpy.ops.import_scene.fbx(filepath=f, automatic_bone_orientation=False); esq = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); peor = 0; faltan = []
     for n, (fr, P) in prueba.items():
         a = next((a for a in bpy.data.actions if a.name.split('|')[-1] == n or a.name.split('|')[-2:-1] == [n]), None)
         if not a: faltan.append(n); continue

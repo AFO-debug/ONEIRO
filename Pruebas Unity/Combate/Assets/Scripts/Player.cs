@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
     private enum State { Free, Attack, Dodge, Hurt, Finisher, Dead }
 
     private const float ComboBuffer = 0.4f; // Un clic un poco adelantado también cuenta
+    private const float ComboFade = 0.1f;   // Cuánto se funde cada golpe con el anterior
+    private const float ComboSkip = 2f / 30f; // Al encadenar, el golpe entra ya empezado: así el arma no se detiene entre uno y otro
+    private const float RunBrake = 11f;     // Qué tan rápido se gasta la carrera al empezar un golpe
     private const float DodgeTime = 0.42f;
     private const float ShotTime = 0.2f;
     private const float BigShotTime = 28f / 30f;
@@ -39,6 +42,9 @@ public class Player : MonoBehaviour
     private float aimPitch;
     private float invulnerableUntil;
     private string playing;
+    private Vector3 velocity;        // Arranca y frena en unos cuadros, no de golpe
+    private Vector3 attackDirection; // Hacia dónde va el golpe; el cuerpo gira hasta ahí
+    private float lean, lastYaw;     // Se inclina hacia adentro de las curvas
 
     public float Health { get; private set; }
     public float MaxHealth => maxHealth;
@@ -88,6 +94,17 @@ public class Player : MonoBehaviour
         // La animación apunta al frente; aquí el torso se inclina hacia donde mira la cámara
         aimPitch = Mathf.MoveTowards(aimPitch, IsAiming && state == State.Free ? view.Pitch : 0f, 240f * Time.deltaTime);
         if (Mathf.Abs(aimPitch) > 0.1f) spine.rotation = Quaternion.AngleAxis(aimPitch, transform.right) * spine.rotation;
+
+        // Al correr en curva se inclina hacia adentro
+        float yaw = transform.eulerAngles.y;
+        if (Time.deltaTime > 0.0001f)
+        {
+            bool running = state == State.Free && !aiming && velocity.magnitude > 2f;
+            float turning = running ? Mathf.DeltaAngle(lastYaw, yaw) / Time.deltaTime : 0f;
+            lean = Mathf.Lerp(lean, Mathf.Clamp(turning * 0.04f, -14f, 14f), 1f - Mathf.Exp(-9f * Time.deltaTime));
+        }
+        lastYaw = yaw;
+        if (Mathf.Abs(lean) > 0.1f) spine.rotation = Quaternion.AngleAxis(-lean, transform.forward) * spine.rotation;
     }
 
     // ---------- Entrada ----------
@@ -134,21 +151,27 @@ public class Player : MonoBehaviour
         }
         if (HasClick)
         {
-            StartAttack(wantsHeavy ? Attacks.FirstHeavy : Attacks.FirstLight, move);
+            StartAttack(wantsHeavy ? Attacks.FirstHeavy : Attacks.FirstLight, move, 0f);
             return;
         }
 
+        Glide(move * runSpeed);
         bool hammer = rack.Current == Weapon.Hammer;
         if (move.sqrMagnitude > 0.01f)
         {
-            transform.position += move * runSpeed * Time.deltaTime;
             Turn(move, 14f);
-            PlayClip(hammer ? "Correr_M" : "Correr_T", 0.12f);
+            PlayClip(hammer ? "Correr_M" : "Correr_T", 0.16f);
         }
         else if (playing == "Correr_T" || playing == "Correr_M" || AnimationEnded())
         {
-            PlayClip(hammer ? "Quieto_M" : "Quieto_T", 0.18f); // El final de cada golpe se deja terminar
+            PlayClip(hammer ? "Quieto_M" : "Quieto_T", 0.24f); // El final de cada golpe se deja terminar
         }
+    }
+
+    private void Glide(Vector3 wanted)
+    {
+        velocity = Vector3.MoveTowards(velocity, wanted, 42f * Time.deltaTime);
+        transform.position += velocity * Time.deltaTime;
     }
 
     private void SetAiming(bool on)
@@ -161,16 +184,16 @@ public class Player : MonoBehaviour
         rack.Show(on ? Weapon.WateringCan : Weapon.Scissors);
         strafe = Vector2.zero;
         Enter(State.Free);
-        animator.Play("Nada", 1);
-        PlayClip(on ? "ModoDisparo" : "Quieto_T", 0.12f);
+        animator.CrossFadeInFixedTime("Nada", 0.1f, 1, 0f);
+        PlayClip(on ? "ModoDisparo" : "Quieto_T", 0.16f);
     }
 
     private void UpdateAiming(Vector3 move, bool input)
     {
-        PlayClip("ModoDisparo", 0.12f);
+        PlayClip("ModoDisparo", 0.16f);
         Turn(Quaternion.Euler(0f, view.Yaw, 0f) * Vector3.forward, 22f);
 
-        transform.position += move * aimSpeed * Time.deltaTime;
+        Glide(move * aimSpeed);
         Vector3 local = Quaternion.Euler(0f, -view.Yaw, 0f) * move;
         strafe = Vector2.MoveTowards(strafe, new Vector2(local.x, local.z), 7f * Time.deltaTime);
         animator.SetFloat("X", strafe.x);
@@ -187,12 +210,12 @@ public class Player : MonoBehaviour
         {
             nextShot = Time.time + BigShotTime;
             bigShotAt = Time.time + BigShotDelay;
-            animator.CrossFadeInFixedTime("DisparoFuerte", 0.06f, 1, 0f);
+            animator.CrossFadeInFixedTime("DisparoFuerte", 0.1f, 1, 0f);
         }
         else if (Input.GetMouseButton(0))
         {
             nextShot = Time.time + ShotTime;
-            animator.CrossFadeInFixedTime("Disparo", 0.02f, 1, 0f);
+            animator.CrossFadeInFixedTime("Disparo", 0.03f, 1, 0f);
             Fire(false);
         }
     }
@@ -215,20 +238,23 @@ public class Player : MonoBehaviour
 
     // ---------- Combos ----------
 
-    private void StartAttack(string name, Vector3 move)
+    private void StartAttack(string name, Vector3 move, float skip)
     {
         attack = Attacks.All[name];
         clickTime = -10f;
         nextHit = 0;
+        float run = velocity.magnitude;
         Enter(State.Attack);
+        stateTime = skip;
         rack.Show(attack.Weapon);
-        PlayClip(attack.Clip, 0.06f, true);
+        PlayClip(attack.Clip, ComboFade, true, skip);
 
         AttackTitle = attack.Title;
         AttackTitleTime = Time.unscaledTime;
 
         // Se gira hacia el enemigo más a mano y avanza lo justo para alcanzarlo
         Vector3 wanted = move.sqrMagnitude > 0.01f ? move.normalized : transform.forward;
+        float room = 10f;
         lungeDistance = move.sqrMagnitude > 0.01f ? attack.Lunge : attack.Lunge * 0.6f;
         Enemy target = Enemy.Best(transform.position, wanted, 5.5f + attack.Lunge * 0.5f);
         if (target != null)
@@ -236,17 +262,26 @@ public class Player : MonoBehaviour
             Vector3 to = Arena.Flat(target.transform.position - transform.position);
             wanted = Arena.Direction(transform.position, target.transform.position, wanted);
             float ideal = attack.Weapon == Weapon.Hammer ? 1.7f : 1.45f;
-            lungeDistance = Mathf.Clamp(to.magnitude - ideal, 0f, attack.Lunge + 1.2f);
+            room = Mathf.Max(0f, to.magnitude - ideal);
+            lungeDistance = Mathf.Min(room, attack.Lunge + 1.2f);
         }
-        transform.rotation = Quaternion.LookRotation(wanted);
+        // Si venía corriendo no se frena en seco: el impulso de la carrera es parte del avance
+        float carried = Mathf.Min(run / RunBrake, room);
+        velocity = wanted * carried * RunBrake;
+        lungeDistance = Mathf.Max(0f, lungeDistance - carried);
+        attackDirection = wanted;
         Sounds.Play(attack.Weapon == Weapon.Hammer ? Sounds.Whoosh : Sounds.Slash, 0.45f);
     }
 
     private void UpdateAttack(Vector3 move)
     {
         float from = attack.LungeFrom, to = attack.LungeTo;
-        float now = Mathf.InverseLerp(from, to, stateTime), before = Mathf.InverseLerp(from, to, stateTime - Time.deltaTime);
-        transform.position += transform.forward * lungeDistance * (now - before);
+        float now = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, stateTime));
+        float before = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, stateTime - Time.deltaTime));
+        velocity *= Mathf.Exp(-RunBrake * Time.deltaTime);
+        transform.position += velocity * Time.deltaTime;
+        transform.position += attackDirection * lungeDistance * (now - before);
+        Turn(attackDirection, 24f);
 
         Hit last = attack.Hits[attack.Hits.Length - 1];
         rack.SetTrail(stateTime > attack.Hits[0].Time - 0.13f && stateTime < last.Time + 0.12f);
@@ -258,7 +293,7 @@ public class Player : MonoBehaviour
             string next = wantsHeavy ? attack.Heavy : attack.Light;
             if (next != null)
             {
-                StartAttack(next, move);
+                StartAttack(next, move, ComboSkip);
                 return;
             }
         }
@@ -283,7 +318,7 @@ public class Player : MonoBehaviour
         {
             Vector3 to = Arena.Flat(enemy.transform.position - center);
             if (to.magnitude > hit.Reach) continue;
-            if (hit.HalfAngle < 180f && to.magnitude > 0.7f && Vector3.Angle(transform.forward, to) > hit.HalfAngle) continue;
+            if (hit.HalfAngle < 180f && to.magnitude > 0.7f && Vector3.Angle(attackDirection, to) > hit.HalfAngle) continue;
             if (enemy.TakeHit(hit.Damage, hit.Kind, center, rack.CurrentColor)) landed++;
         }
         if (landed == 0) return;
@@ -310,9 +345,8 @@ public class Player : MonoBehaviour
         clickTime = -10f;
         bigShotAt = -1f;
         Enter(State.Dodge);
-        if (!aiming) transform.rotation = Quaternion.LookRotation(dodgeDirection);
         invulnerableUntil = Time.time + 0.34f;
-        PlayClip("Esquivar", 0.05f, true);
+        PlayClip("Esquivar", 0.08f, true);
         Effects.Petals(transform.position + Vector3.up, new Color(1f, 0.6f, 0.72f), 18, 3f);
         Sounds.Play(Sounds.Dodge, 0.4f);
     }
@@ -321,7 +355,10 @@ public class Player : MonoBehaviour
     {
         float t = Mathf.Clamp01(stateTime / DodgeTime), before = Mathf.Clamp01((stateTime - Time.deltaTime) / DodgeTime);
         transform.position += dodgeDirection * dodgeDistance * (EaseOut(t) - EaseOut(before));
-        if (t >= 1f) Enter(State.Free);
+        if (!aiming) Turn(dodgeDirection, 24f);
+        if (t < 1f) return;
+        Enter(State.Free);
+        velocity = dodgeDirection * 2.5f; // Sale con algo de impulso
     }
 
     private static float EaseOut(float t) => 1f - (1f - t) * (1f - t);
@@ -353,7 +390,7 @@ public class Player : MonoBehaviour
         invulnerableUntil = Time.time + 0.9f;
         Enter(State.Hurt);
         if (!aiming) transform.rotation = Quaternion.LookRotation(-away);
-        PlayClip("Herido", 0.05f, true);
+        PlayClip("Herido", 0.07f, true);
     }
 
     public void Heal(float amount) => Health = Mathf.Min(maxHealth, Health + amount);
@@ -392,8 +429,9 @@ public class Player : MonoBehaviour
     {
         state = next;
         stateTime = 0f;
+        velocity = Vector3.zero;
         if (next != State.Attack) rack.SetTrail(false);
-        if (next != State.Free) animator.Play("Nada", 1); // Corta el retroceso del disparo
+        if (next != State.Free) animator.CrossFadeInFixedTime("Nada", 0.1f, 1, 0f); // Corta el retroceso del disparo
     }
 
     private void Turn(Vector3 direction, float speed)
@@ -401,11 +439,11 @@ public class Player : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 1f - Mathf.Exp(-speed * Time.deltaTime));
     }
 
-    public void PlayClip(string clip, float fade, bool restart = false)
+    public void PlayClip(string clip, float fade, bool restart = false, float from = 0f)
     {
         if (playing == clip && !restart) return;
         playing = clip;
-        animator.CrossFadeInFixedTime(clip, fade, 0, 0f);
+        animator.CrossFadeInFixedTime(clip, fade, 0, from);
     }
 
     private bool AnimationEnded()

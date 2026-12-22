@@ -50,7 +50,7 @@ public class Finisher : MonoBehaviour
         player.BeginFinisher();
         enemy.Capture();
         player.Rack.Show(Weapon.Scissors);
-        player.PlayClip("RemateEspera", 0.12f, true);
+        player.PlayClip("RemateEspera", 0.18f, true);
         yield return StepIn();
 
         bool scissorsFirst = Random.value < 0.5f;
@@ -152,8 +152,8 @@ public class Finisher : MonoBehaviour
         if (key != PromptKey.F)
         {
             player.Rack.SetTrail(false);
-            player.PlayClip("RemateEspera", 0.15f, true);
-            enemy.PlayClip("Aturdida", 0.15f, true);
+            player.PlayClip("RemateEspera", 0.22f, true);
+            enemy.PlayClip("Aturdida", 0.22f, true);
             if (player.Rack.Current != Weapon.Scissors) player.Rack.Show(Weapon.Scissors);
         }
     }
@@ -165,8 +165,8 @@ public class Finisher : MonoBehaviour
         performed = 0f;
         player.Rack.Show(weapon);
         if (weapon != Weapon.WateringCan) player.Rack.SetTrail(true);
-        player.PlayClip(clip, 0.07f, true);
-        enemy.PlayClip(clip, 0.07f, true); // El mismo nombre en los dos: están hechas en pareja
+        player.PlayClip(clip, 0.1f, true);
+        enemy.PlayClip(clip, 0.1f, true); // El mismo nombre en los dos: están hechas en pareja
         Sounds.Play(weapon == Weapon.Hammer ? Sounds.Whoosh : Sounds.Slash, 0.5f);
     }
 

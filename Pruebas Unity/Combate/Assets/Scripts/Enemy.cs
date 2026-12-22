@@ -38,6 +38,8 @@ public class Enemy : MonoBehaviour
     private bool otherSide;
     private float verticalSpeed;
     private Vector3 push;
+    private Vector3 walk;   // Lo que camina ahora, suavizado
+    private Vector3 facing; // Hacia dónde queda mirando al recibir un golpe
     private float orbit;
     private string playing;
     private Color flash;
@@ -131,8 +133,14 @@ public class Enemy : MonoBehaviour
                 break;
             case State.Walk: UpdateWalk(); break;
             case State.Attack: UpdateAttack(); break;
-            case State.Hit: if (stateTime >= stateLength) Enter(State.Walk); break;
-            case State.Air: UpdateAir(); break;
+            case State.Hit:
+                TurnTo(facing, 22f);
+                if (stateTime >= stateLength) Enter(State.Walk);
+                break;
+            case State.Air:
+                TurnTo(facing, 22f);
+                UpdateAir();
+                break;
             case State.Down:
                 if (stateTime < stateLength) break;
                 if (stunOnLanding) Stun();
@@ -180,8 +188,9 @@ public class Enemy : MonoBehaviour
         else if (distance < wanted - 0.7f && !turn) move = -forward * 0.6f;
         else if (!turn && !calm) move = Vector3.Cross(Vector3.up, forward) * orbit * 0.45f;
 
-        transform.position += move * speed * Time.deltaTime;
-        PlayClip(move.sqrMagnitude > 0.01f ? "Andar" : "Quieto", 0.2f);
+        walk = Vector3.Lerp(walk, move, 1f - Mathf.Exp(-7f * Time.deltaTime)); // Arranca y frena de a poco
+        transform.position += walk * speed * Time.deltaTime;
+        PlayClip(move.sqrMagnitude > 0.01f ? "Andar" : "Quieto", 0.28f);
     }
 
     private static int Attackers()
@@ -228,7 +237,7 @@ public class Enemy : MonoBehaviour
             Effects.Petals(position, new Color(0.5f, 0.4f, 0.7f), 14, 3f);
             if (health <= 0f) Enter(State.Dead, 0.55f); // Cae y ahí se deshace
             else Enter(State.Down, DownLength);
-            PlayClip("Tirado", 0.05f, true);
+            PlayClip("Tirado", 0.07f, true);
             return;
         }
         transform.position = position;
@@ -295,15 +304,15 @@ public class Enemy : MonoBehaviour
         otherSide = !otherSide;
         Enter(State.Hit, kind == HitKind.Heavy ? 0.75f : 0.5f);
         nextAttack = Mathf.Max(nextAttack, Time.time + 0.6f);
-        transform.rotation = Quaternion.LookRotation(-away);
-        PlayClip(otherSide ? "GolpeA" : "GolpeB", 0.03f, true);
+        facing = -away;
+        PlayClip(otherSide ? "GolpeA" : "GolpeB", 0.06f, true);
         return true;
     }
 
     private void Launch(HitKind kind, Vector3 away)
     {
         bool flying = state == State.Air;
-        transform.rotation = Quaternion.LookRotation(-away);
+        facing = -away;
         if (kind == HitKind.Launch) { verticalSpeed = 8.2f; push = away * 2f; }
         else if (kind == HitKind.Slam && flying) { verticalSpeed = -14f; push = away * 2f; } // De vuelta al suelo
         else if (kind == HitKind.Slam) { verticalSpeed = 5f; push = away * 9f; }
@@ -311,7 +320,7 @@ public class Enemy : MonoBehaviour
         if (!flying)
         {
             Enter(State.Air);
-            PlayClip("Aire", 0.06f, true);
+            PlayClip("Aire", 0.1f, true);
         }
     }
 
@@ -319,14 +328,14 @@ public class Enemy : MonoBehaviour
     {
         stunOnLanding = false;
         Enter(State.Stunned, stunTime);
-        PlayClip("Aturdida", 0.15f, true);
+        PlayClip("Aturdida", 0.22f, true);
         Sounds.Play(Sounds.Stunned, 0.35f);
     }
 
     private void Die()
     {
         Enter(State.Dead, 34f / 30f);
-        PlayClip("Morir", 0.06f, true);
+        PlayClip("Morir", 0.1f, true);
     }
 
     private void Crumble()
@@ -382,6 +391,11 @@ public class Enemy : MonoBehaviour
     private void FacePlayer(float turnSpeed)
     {
         Vector3 direction = Arena.Direction(transform.position, player.transform.position, transform.forward);
+        TurnTo(direction, turnSpeed);
+    }
+
+    private void TurnTo(Vector3 direction, float turnSpeed)
+    {
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 1f - Mathf.Exp(-turnSpeed * Time.deltaTime));
     }
 
@@ -389,6 +403,7 @@ public class Enemy : MonoBehaviour
     {
         if (state == State.Rise && next != State.Rise) transform.localScale = Vector3.one;
         state = next;
+        walk = Vector3.zero;
         stateTime = 0f;
         stateLength = length;
     }

@@ -18,4 +18,6 @@ Con Blender 5.1 como módulo de Python (`bpy`), más numpy, scipy, scikit-image 
 
 Para cambiar solo un movimiento, edita sus poses en `clips.py` y corre `exportar.py`. Si cambia el cuadro del impacto, cámbialo también en `Attacks.cs`.
 
+El motor (`animar.py`) une las poses con una curva continua, hace que la cadera arranque antes que el pecho y el arma, y levanta los pies cuando cambian de sitio. Una pose marcada `'choque'` frena en seco, como el martillo contra el suelo.
+
 Para cambiar de personaje, se reemplaza `sujeto()` en `cuerpos.py`: con los mismos huesos, las animaciones sirven igual. La ropa se vuelve a calcular al exportar.

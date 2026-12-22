@@ -4,6 +4,7 @@ using UnityEngine;
 public class TimeControl : MonoBehaviour
 {
     private const float FrozenScale = 0.03f;
+    private const float Thaw = 0.08f; // Después del instante congelado, el tiempo vuelve de a poco
 
     private static float frozenUntil;
     private static float slowScale = 1f;
@@ -14,13 +15,14 @@ public class TimeControl : MonoBehaviour
 
     void OnEnable()
     {
-        frozenUntil = 0f;
+        frozenUntil = -1f;
         slowScale = 1f;
     }
 
     void Update()
     {
-        Time.timeScale = Time.unscaledTime < frozenUntil ? FrozenScale : slowScale;
+        float back = Mathf.InverseLerp(frozenUntil, frozenUntil + Thaw, Time.unscaledTime);
+        Time.timeScale = Mathf.Lerp(FrozenScale, slowScale, back);
     }
 
     void OnDisable()

@@ -39,6 +39,7 @@ Con poca vida, el enemigo queda aturdido y aparece una E encima. Al apretarla, e
 ## Dónde se ajusta
 
 - Daño, alcance, ritmo y orden de los combos: `Assets/Scripts/Attacks.cs`.
+- Cuánto se funde un golpe con el siguiente: `ComboFade` en `Assets/Scripts/Player.cs`.
 - Velocidad, esquive y vida: objeto del jugador en la escena.
 - Tiempo para cada tecla del remate: componente `Finisher`.
 - Enemigos por oleada: componente `Waves`.
