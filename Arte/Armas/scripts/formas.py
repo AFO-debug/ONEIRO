@@ -1,4 +1,4 @@
-"""Formas para esculpir las armas por código: tallos, espinas, hojas, pétalos, rosas, dientes y corazones.
+"""Formas para esculpir las armas por código: tallos, espinas, hojas, pétalos, rosas, prismas.
 Todas las piezas son mallas cerradas. Cada vértice guarda un color, que multiplica al del material,
 y un valor de borde (0 a 1) que dice cuánto se aclara, como los cantos gastados del dibujo."""
 import math
@@ -72,7 +72,7 @@ class Pieza:
         aro = [j for j in range(b)] + [i*b+b-1 for i in range(1, a)] + [(a-1)*b+j for j in range(b-2, -1, -1)] + [i*b for i in range(a-2, 0, -1)]
         f += [(aro[i], aro[i-1], aro[i-1]+k, aro[i]+k) for i in range(len(aro))]
         c = None if col is None else np.vstack([np.broadcast_to(col, (a, b, 3)).reshape(-1, 3)] * 2); return s.malla(v, f, mat, c, borde=np.tile(np.broadcast_to(borde, (a, b)).ravel(), 2))
-    def hoja(s, p, d, arriba, L, W, mat, curva=.25, nv=17, nu=7, dientes=3, giro=0, g=None):
+    def hoja(s, p, d, arriba, L, W, mat, curva=.25, nv=9, nu=5, dientes=2, giro=0, g=None):
         """Hoja con nervio y borde de sierra."""
         d = unidad(np.array(d, float)); z = np.array(arriba, float); z = unidad(z - d * (z @ d)); x = np.cross(d, z); v = np.linspace(0, 1, nv)[:, None]; u = np.linspace(-1, 1, nu)[None]
         w = W * .5 * np.sin(pi * np.clip(v, .03, .985) ** .72) ** .85; w = w * (1 - .2 * ((v * dientes) % 1) * (v > .12) * (v < .92)); au = np.abs(u)
@@ -104,29 +104,19 @@ def petalo(R, Z, W, g, mat, fase=0, labio=0, onda=0, ladeo=0, nu=9, nv=8, semill
     c = None if tinte is None else np.array(tinte)[None, None] * suavizar(.55, 1, h)[..., None] + (1 - suavizar(.55, 1, h)[..., None]); p = Pieza()
     return p.lamina(np.stack([r*np.cos(f), r*np.sin(f), z], 2), g * (1 + .5 * v**4), mat, c, np.maximum(v**7, np.abs(u)**9 * v) * .9)
 
-_CAPAS = [(2, .15, .74, 1.75, .02, .05), (3, .3, .72, 1.25, .05, .07), (4, .5, .62, .95, .08, .09), (5, .76, .42, .74, .13, .09), (5, 1.04, .14, .7, .16, .08)]
-def rosa(mat, fina=True, capas=5):
-    """Rosa de radio 1 que mira hacia +z, con la base en z = 0."""
-    p = Pieza(); nu, nv = (11, 8) if fina else (7, 6)
-    for k, (n, r1, h, W, labio, ladeo) in list(enumerate(_CAPAS))[:capas]:
+_CAPAS = [(2, .2, .72, 1.75, .02, .05), (4, .52, .62, .98, .08, .08), (5, 1.0, .24, .74, .16, .08)]
+def rosa(mat, fuera=None, nu=7, nv=6):
+    """Rosa sencilla de radio 1 que mira hacia +z, con la base en z = 0. fuera: material de los pétalos exteriores."""
+    p = Pieza()
+    for k, (n, r1, h, W, labio, ladeo) in enumerate(_CAPAS):
         for i in range(n):
-            caida = .03 + .05 * k
-            p.poner(petalo(lambda x: .05 + (r1 - .05) * x**(.8 - .05*k) + .05 * k * x**6, lambda x: h * np.sin(np.clip(x, 0, 1) * pi / 2)**(1 + .15*k) - caida * x**7, W, .04, mat, 2*pi*i/n + k * 1.13, labio, .02 + .02*k, ladeo, nu, nv, i + k*3, .16 + .07*k))
-    p.bola((0, 0, .32), (.07, .07, .33), mat, 6); p.torno([(.05, -.12), (.4, -.05), (.62, .02), (.4, .1), (.05, .12)], mat, 12); return p
+            caida = .03 + .08 * k
+            p.poner(petalo(lambda x: .05 + (r1 - .05) * x**(.8 - .08*k) + .08 * k * x**6, lambda x: h * np.sin(np.clip(x, 0, 1) * pi / 2)**(1 + .25*k) - caida * x**7, W, .05, (fuera or mat) if k == 2 else mat, 2*pi*i/n + k * 1.13, labio, .02 + .02*k, ladeo, nu, nv, i + k*3, .18 + .1*k))
+    p.bola((0, 0, .3), (.1, .1, .32), mat, 6); p.torno([(.05, -.12), (.4, -.05), (.6, .02), (.4, .1), (.05, .12)], mat, 8); return p
 
-def muela(mat):
-    """Muela de medio ancho 1 con la corona hacia +z y la base en z = -1.4."""
-    def forma(D):
-        x, y, z = D[..., 0], D[..., 1], D[..., 2]; e = lambda q, k: np.sign(q) * np.abs(q)**k; X, Y, Z = e(x, .62) * .98, e(y, .62) * .9, e(z, .6)
-        cusp = .2 * (np.abs(X * Y))**.5 * 2 - .22 * np.exp(-(X**2 + Y**2) / .12); Z = Z + suavizar(.3, .9, Z) * cusp; cuello = 1 - .22 * suavizar(.1, -1, Z); return np.stack([X * cuello, Y * cuello, Z * 1.25], -1)
-    return Pieza().bola((0, 0, 0), 1, mat, 20, forma=forma, col=lambda D: 1 - suavizar(.2, -.8, D[..., 2:]) * V(.18, .3, .42))
+def prisma(contorno, prof, mat, col=None):
+    """Contorno convexo (x, z) extruido en y, centrado."""
+    n = len(contorno); v = [(x, s * prof / 2, z) for s in (-1, 1) for x, z in contorno]
+    return Pieza().malla(v, [tuple(range(n)), tuple(range(2*n - 1, n - 1, -1))] + [((i + 1) % n, i, i + n, (i + 1) % n + n) for i in range(n)], mat, col, True)
 
-def colmillo(mat, largo=3.2):
-    P = np.stack([np.linspace(0, .55, 9)**2 * 1.3, np.zeros(9), np.linspace(0, largo, 9)], 1)
-    return Pieza().tallo(P, lambda x: max(.05, (1 - x**1.7)**.7), mat, 10, aplastar=.8, col=(1 - suavizar(.35, 0, np.linspace(0, 1, 9))[:, None, None] * V(.2, .34, .45)))
-
-def corazon(mat, n=15, m=6, hondo=.62):
-    """Corazón tallado en facetas, de alto 2 aprox., en el plano xz con la punta hacia -z."""
-    t = np.linspace(0, 2*pi, n, endpoint=False); X, Z = np.sin(t)**3, (13*np.cos(t) - 5*np.cos(2*t) - 2*np.cos(3*t) - np.cos(4*t)) / 16
-    b = np.linspace(-pi/2, pi/2, m); k = np.cos(b)**.75; k[[0, -1]] = .02; Q = np.stack([X[None] * k[:, None], np.sin(b)[:, None] * hondo + 0*X[None], (Z[None] - .1) * k[:, None] + .1], 2)
-    return Pieza().red(Q, mat, plano=True)
+def caja(t, mat, col=None): x, z = t[0] / 2, t[2] / 2; return prisma([(-x, -z), (x, -z), (x, z), (-x, z)], t[1], mat, col)

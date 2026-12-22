@@ -7,8 +7,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def lin(h): c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]; return tuple(v / 12.92 if v < .04045 else ((v + .055) / 1.055)**2.4 for v in c)
 # hondo, medio, arista, metal, rugosidad, relieve, luz
-MATS = {'Metal': ('0f0813', '452a4c', 'b483ac', .55, .46, .35, 0), 'Filo': ('1c1222', '4a3753', 'c39fc0', .5, .5, .2, 0), 'Porcelana': ('5e4552', 'cbbdbd', 'e6dcd8', 0, .3, .05, 0),
-        'Cristal': ('3a0110', '9a0c26', 'f0566a', 0, .14, 0, .45), 'Cinta': ('1b0a12', '5c1a2c', '94465a', 0, .85, .5, 0), 'Bronce': ('17100f', '55413f', 'b99a86', .7, .42, .4, 0), 'Vacio': ('050308', '0b070d', '1a1220', 0, .7, 0, 0), 'Encia': ('22040e', '6b1a33', 'd0708a', 0, .22, .25, 0), 'Ojo': ('b8a5b0', 'ffffff', 'ffffff', 0, .08, 0, .12)}
+MATS = {'Lavanda': ('3d2a4c', '8a68a0', 'd9bfe2', .4, .45, .12, 0), 'Filo': ('6a5a78', 'b9a9c8', 'f0e6f5', .5, .38, .08, 0),
+        'Azul': ('1c2c5c', '4a66b0', '9db8e6', .1, .38, .08, 0), 'Azul claro': ('5f7cab', 'a9c3e8', 'e0ecfb', 0, .5, .05, 0), 'Hueso': ('9a8f92', 'e6dfd6', 'fffaf2', 0, .45, .05, 0), 'Hoja': ('16302f', '3b6862', '86b3a4', 0, .6, .1, 0), 'Agua': ('6fb0e0', 'a8e0ff', 'e0f6ff', 0, .15, 0, .8),
+        'Madera': ('24121a', '5e3640', '96626a', 0, .7, .35, 0), 'Teja': ('4a0a18', 'b3233c', 'ea6f7c', 0, .55, .12, 0), 'Oro': ('5c3610', 'cf9640', 'ffe09a', .55, .36, .12, 0), 'Rosa': ('8a3352', 'e58ba6', 'ffd0dc', 0, .5, .05, 0),
+        'Vitral rosa': ('e0557c', 'ff7f9f', 'ffc0d0', 0, .15, 0, .6), 'Vitral lila': ('8a78d8', 'b3a0ff', 'dcd4ff', 0, .15, 0, .5), 'Vitral claro': ('ffd9c0', 'fff0dc', 'ffffff', 0, .15, 0, .7)}
+LISOS = ('Hueso', 'Agua', 'Vitral rosa', 'Vitral lila', 'Vitral claro')   # sin manchas
 
 def material(n, canal='color'):
     """Material por nodos. canal elige qué se emite para hornear: color, mascara (metal, rugosidad), luz, o None para verlo normal."""
@@ -26,15 +29,15 @@ def material(n, canal='color'):
         return x.outputs[0]
     def rampa(x, a, b): r = N('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); L(x, r.inputs[0]); r.inputs[1].default_value = a; r.inputs[2].default_value = b; return r.outputs[0]
     ao = N('ShaderNodeAmbientOcclusion', samples=12); ao.inputs['Distance'].default_value = .022; bi = N('ShaderNodeBevel', samples=6); bi.inputs['Radius'].default_value = .0016; pe = N('ShaderNodeVectorMath', operation='DOT_PRODUCT'); L(bi.outputs[0], pe.inputs[0]); L(geo.outputs['Normal'], pe.inputs[1]); at2 = N('ShaderNodeAttribute', attribute_name='borde')
-    luzao = rampa(ao.outputs['AO'], .15, .95); filo = mate('MULTIPLY', mate('ADD', at2.outputs['Fac'], rampa(pe.outputs['Value'], .985, .86)), rampa(r2.outputs[0], .1, .55)); manchas = rampa(r1.outputs[0], .3, .72)
+    luzao = rampa(ao.outputs['AO'], .05, .85); filo = mate('MULTIPLY', mate('ADD', at2.outputs['Fac'], rampa(pe.outputs['Value'], .985, .86)), rampa(r2.outputs[0], .1, .55)); manchas = rampa(r1.outputs[0], .3, .72)
     def mezcla(f, a, b, modo='MIX'):
         x = N('ShaderNodeMix', data_type='RGBA', blend_type=modo); L(f, x.inputs[0]) if not isinstance(f, (int, float)) else setattr(x.inputs[0], 'default_value', f)
         for i, v in ((6, a), (7, b)):
             if isinstance(v, str): x.inputs[i].default_value = (*lin(v), 1)
             else: L(v, x.inputs[i])
         return x.outputs[2]
-    c = mezcla(luzao, hondo, medio); v = mezcla(manchas, 'c4b9cc', 'ffffff'); c = mezcla(1.0, c, v, 'MULTIPLY') if n not in ('Ojo', 'Porcelana', 'Cristal') else c
-    c = mezcla(mate('MULTIPLY', filo, .85 if n not in ('Porcelana', 'Ojo') else .3), c, arista); at = N('ShaderNodeVertexColor', layer_name='tono'); c = mezcla(1.0, c, at.outputs[0], 'MULTIPLY')
+    c = mezcla(luzao, hondo, medio); v = mezcla(manchas, 'd8d0de', 'ffffff'); c = mezcla(1.0, c, v, 'MULTIPLY') if n not in LISOS else c
+    c = mezcla(mate('MULTIPLY', filo, .85 if n not in LISOS else .3), c, arista); at = N('ShaderNodeVertexColor', layer_name='tono'); c = mezcla(1.0, c, at.outputs[0], 'MULTIPLY')
     rr = mate('ADD', mate('MULTIPLY', r2.outputs[0], .2), rug - .1); bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = rel; bump.inputs['Distance'].default_value = .0016; L(mate('ADD', mate('MULTIPLY', r2.outputs[0], .5), mate('MULTIPLY', r1.outputs[0], .5)), bump.inputs['Height'])
     out = N('ShaderNodeOutputMaterial')
     if canal == 'normal': b = N('ShaderNodeBsdfDiffuse'); L(bump.outputs[0], b.inputs['Normal'])
@@ -74,7 +77,7 @@ def desplegar(obs):
     for o in obs: n = len(o.data.loops) * 2; o.data.uv_layers.new(name='UVMap').uv.foreach_set('vector', uv[k:k+n]); k += n
     bpy.data.objects.remove(t); bpy.data.meshes.remove(me)
 
-def hornear(nombre, obs, lado=2048):
+def hornear(nombre, obs, lado=1024):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = 8; s.render.bake.margin = 0; vl = bpy.context.view_layer; obs = list(obs.values()); bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in obs]; vl.objects.active = obs[0]
     desplegar(obs); bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in obs]; vl.objects.active = obs[0]
     os.makedirs(os.path.join(RAIZ, 'texturas'), exist_ok=True); im = {}

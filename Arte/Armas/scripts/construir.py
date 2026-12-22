@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import taller
 from taller import RAIZ
-ARMAS = {'Tijeras': ('tijeras', (-1.0, 0, .33)), 'Mirona': ('mirona', (0, .3, .55)), 'Nana': ('nana', (1.0, 0, .42))}   # módulo y sitio en la escena
+ARMAS = {'Tijeras': ('tijeras', (-.85, 0, .33)), 'Regadera': ('regadera', (0, .1, .55)), 'Capilla': ('capilla', (.85, 0, .4))}   # módulo y sitio en la escena
 
 def una(nombre, destino):
     import importlib
