@@ -31,7 +31,7 @@ public class Attack
 // Todos los golpes y cómo se encadenan. Para cambiar daño, alcance o combos, este es el lugar.
 // Los tiempos van en cuadros de animación (30 por segundo), iguales a los de Arte/Combate/scripts/clips.py.
 //
-// Cada golpe termina en la pose donde empiezan los que le siguen, así que se puede mezclar en cualquier orden:
+// Cada golpe empieza con la pose y el impulso que trae el anterior en su cuadro "encadena" (el desde= de clips.py):
 //   izq izq izq izq   tajo, revés, tijeretazo, remolino
 //   der der der       mazazo, vuelta, campanazo
 //   izq der           el martillo sube desde donde quedó la tijera y lanza al enemigo por el aire

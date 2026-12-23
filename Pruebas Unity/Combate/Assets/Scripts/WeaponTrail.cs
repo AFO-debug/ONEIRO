@@ -12,7 +12,7 @@ public class WeaponTrail : MonoBehaviour
         public float Time;
     }
 
-    private const float Life = 0.13f;
+    private const float Life = 0.2f;
     private const int Steps = 4; // Puntos intermedios, para que las vueltas rápidas no se vean cuadradas
 
     private readonly List<Sample> samples = new List<Sample>();

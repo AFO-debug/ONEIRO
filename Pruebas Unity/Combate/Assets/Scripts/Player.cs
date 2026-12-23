@@ -8,7 +8,8 @@ public class Player : MonoBehaviour
 
     private const float ComboBuffer = 0.4f; // Un clic un poco adelantado también cuenta
     private const float ComboFade = 0.1f;   // Cuánto se funde cada golpe con el anterior
-    private const float ComboSkip = 2f / 30f; // Al encadenar, el golpe entra ya empezado: así el arma no se detiene entre uno y otro
+    private const float ComboMemory = 0.35f; // Al volver a caminar, cuánto tiempo más se puede seguir el combo
+    private const float WalkCancel = 3f / 30f; // Tras un golpe, cuánto se espera para poder salir caminando
     private const float RunBrake = 11f;     // Qué tan rápido se gasta la carrera al empezar un golpe
     private const float DodgeTime = 0.42f;
     private const float ShotTime = 0.2f;
@@ -30,6 +31,7 @@ public class Player : MonoBehaviour
     private State state;
     private float stateTime;
     private Attack attack;
+    private float comboUntil = -10f;
     private int nextHit;
     private float lungeDistance;
     private bool wantsHeavy;
@@ -151,7 +153,8 @@ public class Player : MonoBehaviour
         }
         if (HasClick)
         {
-            StartAttack(wantsHeavy ? Attacks.FirstHeavy : Attacks.FirstLight, move, 0f);
+            string next = Time.time < comboUntil ? (wantsHeavy ? attack.Heavy : attack.Light) : null;
+            StartAttack(next ?? (wantsHeavy ? Attacks.FirstHeavy : Attacks.FirstLight), move);
             return;
         }
 
@@ -238,16 +241,15 @@ public class Player : MonoBehaviour
 
     // ---------- Combos ----------
 
-    private void StartAttack(string name, Vector3 move, float skip)
+    private void StartAttack(string name, Vector3 move)
     {
         attack = Attacks.All[name];
         clickTime = -10f;
         nextHit = 0;
         float run = velocity.magnitude;
         Enter(State.Attack);
-        stateTime = skip;
         rack.Show(attack.Weapon);
-        PlayClip(attack.Clip, ComboFade, true, skip);
+        PlayClip(attack.Clip, ComboFade, true);
 
         AttackTitle = attack.Title;
         AttackTitleTime = Time.unscaledTime;
@@ -293,11 +295,14 @@ public class Player : MonoBehaviour
             string next = wantsHeavy ? attack.Heavy : attack.Light;
             if (next != null)
             {
-                StartAttack(next, move, ComboSkip);
+                StartAttack(next, move);
                 return;
             }
         }
-        if (stateTime >= attack.End) Enter(State.Free);
+        bool walks = move.sqrMagnitude > 0.01f && stateTime >= attack.Chain + WalkCancel;
+        if (stateTime < attack.End && !walks) return;
+        comboUntil = Time.time + ComboMemory;
+        Enter(State.Free);
     }
 
     private void Strike(Hit hit)
@@ -310,7 +315,7 @@ public class Player : MonoBehaviour
             Effects.Ring(center, new Color(1f, 0.55f, 0.65f), hit.Reach);
             Effects.Petals(center, rack.CurrentColor, 40, 7f);
             Sounds.Play(Sounds.Slam, 0.6f);
-            view.Shake(0.55f);
+            view.Shake(0.3f);
         }
 
         int landed = 0;
@@ -325,8 +330,11 @@ public class Player : MonoBehaviour
 
         CountHits(landed);
         bool strong = hit.Kind != HitKind.Light;
-        TimeControl.Freeze(strong ? 0.09f : 0.045f);
-        view.Shake(strong ? 0.35f : 0.12f);
+        if (strong)
+        {
+            TimeControl.Freeze(0.035f, 0.35f);
+            view.Shake(0.14f);
+        }
         Sounds.Play(strong ? Sounds.HitHeavy : Sounds.HitLight, strong ? 0.75f : 0.55f);
         if (attack.Clip == "Tijera3") Sounds.Play(Sounds.Snip, 0.5f);
     }
@@ -431,6 +439,7 @@ public class Player : MonoBehaviour
         stateTime = 0f;
         velocity = Vector3.zero;
         if (next != State.Attack) rack.SetTrail(false);
+        if (next != State.Attack && next != State.Free) comboUntil = -10f;
         if (next != State.Free) animator.CrossFadeInFixedTime("Nada", 0.1f, 1, 0f); // Corta el retroceso del disparo
     }
 
@@ -439,11 +448,11 @@ public class Player : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 1f - Mathf.Exp(-speed * Time.deltaTime));
     }
 
-    public void PlayClip(string clip, float fade, bool restart = false, float from = 0f)
+    public void PlayClip(string clip, float fade, bool restart = false)
     {
         if (playing == clip && !restart) return;
         playing = clip;
-        animator.CrossFadeInFixedTime(clip, fade, 0, from);
+        animator.CrossFadeInFixedTime(clip, fade, 0, 0f);
     }
 
     private bool AnimationEnded()

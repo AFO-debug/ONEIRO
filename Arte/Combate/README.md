@@ -20,4 +20,6 @@ Para cambiar solo un movimiento, edita sus poses en `clips.py` y corre `exportar
 
 El motor (`animar.py`) une las poses con una curva continua, hace que la cadera arranque antes que el pecho y el arma, y levanta los pies cuando cambian de sitio. Una pose marcada `'choque'` frena en seco, como el martillo contra el suelo.
 
+Cada golpe del combo empieza con la pose y la velocidad que trae el anterior: `desde=(T['Tijera1'], 12)`. Ese cuadro es el mismo que "encadena" en `Attacks.cs`; si cambias uno, cambia el otro.
+
 Para cambiar de personaje, se reemplaza `sujeto()` en `cuerpos.py`: con los mismos huesos, las animaciones sirven igual. La ropa se vuelve a calcular al exportar.

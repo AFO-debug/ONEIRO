@@ -188,7 +188,7 @@ public class Finisher : MonoBehaviour
             enemy.Flash(new Color(1f, 0.85f, 0.95f, 0.8f));
             Effects.Petals(enemy.transform.position + Vector3.up * 1.3f, player.Rack.CurrentColor, strong ? 30 : 14, strong ? 6f : 4f);
             Sounds.Play(strong ? Sounds.HitHeavy : Sounds.HitLight, 0.7f);
-            TimeControl.Freeze(strong ? 0.12f : 0.05f);
+            TimeControl.Freeze(strong ? 0.08f : 0.03f, strong ? 0.2f : 0.5f);
             player.View.Shake(strong ? 0.35f : 0.15f);
             player.CountHits(1);
         }
@@ -200,7 +200,7 @@ public class Finisher : MonoBehaviour
         Effects.Petals(player.Rack.Muzzle, new Color(0.55f, 0.8f, 1f), 60, 8f);
         Effects.Ring(center, new Color(0.65f, 0.85f, 1f), 6f, 0.55f);
         Sounds.Play(Sounds.BigShot, 0.9f);
-        TimeControl.Freeze(0.1f);
+        TimeControl.Freeze(0.08f, 0.2f);
         TimeControl.Slow(0.45f);
         player.View.Shake(0.7f);
         player.CountHits(1);

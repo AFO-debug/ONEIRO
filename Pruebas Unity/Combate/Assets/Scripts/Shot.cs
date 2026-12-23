@@ -77,7 +77,7 @@ public class Shot : MonoBehaviour
             Sounds.Play(big ? Sounds.HitHeavy : Sounds.HitLight, big ? 0.6f : 0.3f);
             if (big)
             {
-                TimeControl.Freeze(0.06f);
+                TimeControl.Freeze(0.03f, 0.5f);
                 continue;
             }
             Burst();

@@ -7,7 +7,7 @@ public class CombatCamera : MonoBehaviour
 {
     [SerializeField] private Player player;
     [SerializeField] private float sensitivity = 2.2f;
-    [SerializeField] private float distance = 5.6f;
+    [SerializeField] private float followDistance = 4.5f;
     [SerializeField] private float aimDistance = 2.5f;
     [SerializeField] private float shoulder = 0.75f;
 
@@ -65,7 +65,7 @@ public class CombatCamera : MonoBehaviour
 
         float a = Mathf.SmoothStep(0f, 1f, aim);
         Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-        Vector3 position = pivot + rotation * new Vector3(shoulder * a, 0.15f * a, -Mathf.Lerp(distance, aimDistance, a));
+        Vector3 position = pivot + rotation * new Vector3(shoulder * a, 0.15f * a, -Mathf.Lerp(followDistance, aimDistance, a));
 
         if (player.Finisher.IsActive) player.Finisher.CameraPose(out cinematicPosition, out cinematicRotation);
         float c = Mathf.SmoothStep(0f, 1f, cinematic);

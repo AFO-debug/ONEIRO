@@ -40,6 +40,9 @@ Con poca vida, el enemigo queda aturdido y aparece una E encima. Al apretarla, e
 
 - Daño, alcance, ritmo y orden de los combos: `Assets/Scripts/Attacks.cs`.
 - Cuánto se funde un golpe con el siguiente: `ComboFade` en `Assets/Scripts/Player.cs`.
+- Cuánto se espera para salir caminando después de un golpe: `WalkCancel`, en el mismo archivo.
+- La cámara lenta de los golpes fuertes: `TimeControl.Freeze` en `Strike`, en el mismo archivo.
+- Qué tan cerca está la cámara: `Follow Distance` en la cámara de la escena.
 - Velocidad, esquive y vida: objeto del jugador en la escena.
 - Tiempo para cada tecla del remate: componente `Finisher`.
 - Enemigos por oleada: componente `Waves`.

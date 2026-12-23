@@ -1,10 +1,12 @@
 """Todos los movimientos. Los tiempos van en cuadros (30 por segundo).
-Los golpes comparten poses: cada uno termina donde empieza el siguiente, sin importar en qué orden se combinen.
+Los combos son un solo movimiento: cada golpe arranca con la pose y la velocidad que traía el anterior (desde=),
+y el arma sigue girando para el mismo lado en vez de frenar y volver.
 
-  IZQ     arma a la izquierda, abajo      (termina Tijera1)       -> de ahí sube el martillo (Elevar)
-  DER     arma a la derecha, arriba       (termina Tijera2)       -> de ahí gira el martillo (Molino)
-  FRENTE  tijeras clavadas adelante       (termina Tijera3)       -> de ahí el salto con el martillo (Caida)
-  M_IZQ, M_DER, M_ARRIBA                  lo mismo con el martillo"""
+  Tijera1    termina a la izquierda    ->  Tijera2 (revés que vuelve por arriba), Elevar (el martillo sube desde abajo)
+  Tijera2    termina a la derecha      ->  Tijera3 (estocada), Molino (sigue girando a la derecha)
+  Tijera3    termina al frente         ->  Tijera4 (vuelta en el aire), Caida (salto)
+  Martillo1  termina a la izquierda    ->  Martillo2 (sigue girando a la izquierda), Estocadas
+  Martillo2  termina a la izquierda    ->  Martillo3 (sube por encima del hombro), Zarpazo"""
 from math import sin, cos, pi
 from animar import Clip, Funcion
 
@@ -28,7 +30,10 @@ M_ARRIBA = dict(PASO_I, **CON2, py=.06, pz=-.02, pyaw=4, tyaw=10, tpit=-12, trol
 M_SUELO = dict(PASO_I, **CON2, py=.16, pz=-.24, pyaw=0, tyaw=-4, tpit=36, trol=0, hpit=10, gaz=2, grad=.50, gh=.76, waz=0, wel=-26, wrol=0)
 # La misma pose dicha por el otro lado (pasando por arriba), para que el martillo vuelva por el camino corto
 def arriba(p): return {**p, 'waz': p['waz']-180, 'wel': 180-p['wel'], 'wrol': p['wrol']-180}
-def con(p, **k): return {**p, **k}
+def con(p, *otras, **k):
+    r = dict(p)
+    for o in otras: r.update(o)
+    return {**r, **k}
 QUIETO = dict(hpit=0, hyaw=0, trol=0, px=0, py=0, cr=0, cl=0, prol=0, ppit=0, abre=0)
 def fin(p, **k): return {**QUIETO, **p, **k}
 
@@ -43,9 +48,9 @@ def pisada(f, ad, at, alto, talon, apoyo=.42):
 def correr(arma):
     def f(t):
         q = t/(2*pi); ry, rz, rt = pisada(q, .36, .56, .27, 50, .28); ly, lz, lt = pisada(q+.5, .36, .56, .27, 50, .28); s = cos(t)   # s=1: pie derecho adelante
-        k = dict(rx=.075, ry=ry, rz=rz, rt=rt, ryaw=6, lx=-.075, ly=ly, lz=lz, lt=lt, lyaw=-6, pz=-.075+.035*sin(2*t-.9), pyaw=-9*s, tyaw=9*s+6, tpit=17, prol=2.5*sin(t), hpit=2, laz=-58-22*s, lrad=.34+.02*s, lh=1.06-.09*s)
-        if arma == 'tijeras': k.update(gaz=104+8*s, grad=.44, gh=.95+.03*sin(2*t), waz=158+5*s, wel=-6+4*sin(2*t), wrol=0)
-        elif arma == 'capilla': k.update(G_C, **{x: k[x] for x in ('rx', 'ry', 'rz', 'rt', 'ryaw', 'lx', 'ly', 'lz', 'lt', 'lyaw', 'pz', 'pyaw', 'laz', 'lrad', 'lh')}); k.update(tyaw=6*s+8, tpit=15, gh=1.20+.018*sin(2*t-1.3), wel=33+3*sin(2*t-1.3))
+        k = dict(rx=.075, ry=ry, rz=rz, rt=rt, ryaw=6, lx=-.075, ly=ly, lz=lz, lt=lt, lyaw=-6, pz=-.085+.050*sin(2*t-.9), pyaw=-15*s, tyaw=16*s+6, tpit=24+2*sin(2*t), prol=4*sin(t), trol=-3*sin(t), hpit=4, laz=-62-34*s, lrad=.36+.03*s, lh=1.08-.15*s)
+        if arma == 'tijeras': k.update(gaz=108+12*s, grad=.46, gh=.95+.04*sin(2*t-.6), waz=160+9*s, wel=-4+7*sin(2*t-1), wrol=0)
+        elif arma == 'capilla': k.update(G_C, **{x: k[x] for x in ('rx', 'ry', 'rz', 'rt', 'ryaw', 'lx', 'ly', 'lz', 'lt', 'lyaw', 'pz', 'pyaw', 'laz', 'lrad', 'lh')}); k.update(tyaw=10*s+8, tpit=22, gh=1.20+.035*sin(2*t-1.3), wel=33+6*sin(2*t-1.3))
         return k
     return f
 def apuntar(dx, dy):
@@ -67,32 +72,72 @@ T['Herido'] = Clip([(0, 'io', fin(G_T)), (3, 'out', dict(tpit=-20, tyaw=-18, py=
 T['Morir'] = Clip([(0, 'io', fin(G_T)), (5, 'out', dict(tpit=-18, hpit=-20, py=-.08, gaz=75, grad=.44, laz=-80, lrad=.44)), (18, 'io', dict(tpit=20, hpit=30, pz=-.44, py=.0, gh=.62, lh=.6, ry=-.34, rt=70, ly=-.22, lt=70, gaz=55, wel=-20, grad=.40)),
     (32, 'choque', dict(ppit=66, tpit=88, hpit=80, pz=-.74, py=.12, gh=.12, grad=.52, lh=.12, lrad=.45, wel=0, ry=-.52, ly=-.46, waz=20)), (45, 'out', dict(tpit=90))])
 
-T['Tijera1'] = Clip([(0, 'io', fin(G_T)), (5, 'io', dict(tyaw=50, pyaw=24, tpit=2, gaz=84, grad=.42, gh=1.40, waz=128, wel=48, wrol=90, laz=-15, lrad=.42, lh=1.12, px=.03, py=-.04)),
-    (9, 'golpe', dict(PASO_I, py=.10, pz=-.13, tyaw=-30, pyaw=-14, tpit=14, gaz=-22, grad=.50, gh=1.00, waz=-62, wel=-14, laz=-80, lh=1.0)), (13, 'out', con(IZQ, tyaw=-48, waz=-128, px=0)), (20, 'io', IZQ), (30, 'io', fin(G_T))])
-T['Tijera2'] = Clip([(0, 'io', fin(IZQ)), (4, 'io', dict(tyaw=-54, waz=-142, gh=.88, pz=-.15)), (8, 'golpe', dict(PASO_D, tyaw=30, pyaw=12, tpit=8, gaz=52, grad=.52, gh=1.18, waz=58, wel=6, laz=-40)), (12, 'out', con(DER, tyaw=52, waz=136)), (19, 'io', DER), (29, 'io', fin(G_T))])
-T['Tijera3'] = Clip([(0, 'io', fin(DER)), (6, 'io', dict(PIES, py=-.04, pz=-.14, tyaw=16, pyaw=8, tpit=2, gaz=14, grad=.26, gh=1.14, waz=0, wel=0, wrol=0, dos=1, ldist=-.06, llado=-.13, abre=34)),
-    (10, 'golpe', con(FRENTE, abre=36)), (12, 'in', dict(abre=0, tpit=22)), (15, 'out', dict(abre=0, grad=.50)), (22, 'io', FRENTE), (32, 'io', fin(G_T))])
-T['Tijera4'] = Clip([(0, 'io', fin(FRENTE)), (5, 'io', dict(PIES, py=0, pz=-.20, tyaw=-52, pyaw=-22, tpit=14, gaz=-40, grad=.36, gh=1.02, waz=-140, wel=-4, wrol=90, dos=0, laz=-80, lrad=.40, giro=-25)),
-    (9, 'in', dict(giro=95, tyaw=20, pyaw=8, gaz=66, grad=.52, waz=72, wel=0, gh=1.10, pz=-.16, rt=40, lt=20)), (15, 'golpe', dict(giro=345, tyaw=34, waz=96, gh=1.22, wel=8, pz=-.12)), (20, 'out', dict(PASO_D, giro=360, tyaw=48, gaz=86, waz=128, wel=26, gh=1.36, rt=0, lt=30, laz=-30)), (27, 'io', dict(waz=124)), (38, 'io', fin(G_T, giro=360))])
-def estocada(f, gh, ty, wel): return [(f-2, 'io', dict(grad=.24, tyaw=ty*-.6+10, gh=gh, wel=wel)), (f, 'golpe', dict(grad=.54, tyaw=-ty, wel=wel))]
-T['Estocadas'] = Clip([(0, 'io', fin(IZQ, wrol=0)), (5, 'io', dict(PIES, pz=-.16, py=0, tyaw=36, pyaw=16, tpit=8, gaz=26, grad=.22, gh=1.18, waz=2, wel=0, laz=-30, lrad=.42, lh=1.1)), (8, 'golpe', dict(PASO_I, grad=.54, gaz=10, tyaw=-26, pyaw=-8, py=.10, tpit=14, laz=-90)),
-    *estocada(12, 1.02, 26, -6), *estocada(16, 1.32, 30, 6), (20, 'out', dict(grad=.52)), (23, 'io', {}), (34, 'io', fin(G_T))])
-T['Zarpazo'] = Clip([(0, 'io', fin(DER)), (6, 'io', dict(PIES, pz=-.27, py=-.06, tyaw=62, pyaw=30, tpit=24, gaz=100, grad=.44, gh=.98, waz=172, wel=-8, wrol=90, laz=-10, lrad=.42, lh=.95, abre=0)),
-    (10, 'golpe', dict(PASO_I, ly=.50, ry=-.40, py=.18, pz=-.26, tyaw=-34, pyaw=-16, tpit=24, gaz=-10, grad=.52, gh=.98, waz=-40, wel=4, laz=-85)), (14, 'out', con(IZQ, pz=-.22, ly=.50, ry=-.40, py=.18, tyaw=-52, waz=-135, wel=8, gh=1.0)), (23, 'io', IZQ), (34, 'io', fin(G_T))])
+# Pisadas amplias
+ANCHO_I = dict(lx=-.14, ly=.52, lz=0, lyaw=-4, lt=0, rx=.14, ry=-.42, rz=0, ryaw=35, rt=42)
+ANCHO_D = dict(rx=.14, ry=.50, rz=0, ryaw=6, rt=0, lx=-.15, ly=-.40, lz=0, lyaw=-30, lt=42)
+JUNTOS = dict(lx=-.13, ly=.14, lz=0, lyaw=-10, lt=0, rx=.14, ry=-.16, rz=0, ryaw=30, rt=20)
+AIRE = dict(rx=.10, ry=-.26, rz=.50, rt=60, ryaw=10, lx=-.10, ly=.20, lz=.62, lt=25, lyaw=-5)
+
+T['Tijera1'] = Clip([(0, 'io', fin(G_T)),
+    (4, 'io', dict(JUNTOS, pz=-.18, px=.06, py=-.10, pyaw=36, tyaw=72, trol=12, tpit=-4, hyaw=12, gaz=98, grad=.48, gh=1.46, waz=152, wel=46, wrol=90, laz=8, lrad=.46, lh=1.16)),
+    (8, 'in', dict(ANCHO_I, pz=-.22, px=0, py=.18, pyaw=-8, tyaw=-16, trol=-6, tpit=18, hyaw=0, gaz=-6, grad=.56, gh=1.04, waz=-24, wel=-8, laz=-70, lh=1.10)),
+    (12, 'io', dict(pyaw=-34, tyaw=-74, trol=-14, tpit=18, gaz=-64, grad=.47, gh=.90, waz=-160, wel=-8, laz=-112, lrad=.46, lh=1.20, hyaw=-8)),
+    (16, 'io', dict(tyaw=-80, waz=-182, wel=10, gaz=-70, gh=.94, pz=-.20)), (21, 'io', dict(tyaw=-70, waz=-172, wel=4)), (33, 'io', fin(G_T, waz=8))])
+T['Tijera2'] = Clip([(0, 'io', {}),
+    (3, 'io', dict(JUNTOS, tyaw=-78, pyaw=-34, trol=-12, pz=-.27, py=.06, gaz=-70, grad=.44, gh=1.10, waz=-176, wel=26, laz=-100)),
+    (7, 'in', dict(ANCHO_D, pz=-.19, py=.20, tyaw=8, pyaw=6, trol=5, tpit=12, gaz=8, grad=.57, gh=1.12, waz=-10, wel=4, laz=-45, lh=1.05, hyaw=0)),
+    (11, 'io', dict(tyaw=74, pyaw=34, trol=15, tpit=4, gaz=92, grad=.50, gh=1.46, waz=146, wel=26, laz=-12, lrad=.46, lh=1.18, hyaw=8)),
+    (15, 'io', dict(tyaw=82, waz=172, wel=46, gaz=100, gh=1.52)), (20, 'io', dict(tyaw=70, waz=160, wel=38)), (32, 'io', fin(G_T))], desde=(T['Tijera1'], 12))
+T['Tijera3'] = Clip([(0, 'io', {}),
+    (6, 'io', dict(JUNTOS, pz=-.30, px=.04, py=-.14, tyaw=40, pyaw=26, trol=6, tpit=24, gaz=44, grad=.24, gh=1.10, waz=6, wel=2, wrol=0, dos=.3, ldist=-.06, llado=-.13, laz=-30, lrad=.42, abre=42, hyaw=0)),
+    (10, 'in', dict(ANCHO_I, dos=1, ly=.66, ry=-.54, py=.32, px=0, pz=-.33, tyaw=-8, pyaw=-8, trol=0, tpit=34, gaz=4, grad=.58, gh=1.06, waz=0, wel=-3, abre=44)),
+    (12, 'choque', dict(abre=0, py=.36, tpit=36)), (15, 'io', dict(grad=.54, tpit=33, gh=1.08)), (20, 'io', dict(grad=.52, pz=-.30)), (33, 'io', fin(G_T))], desde=(T['Tijera2'], 11))
+T['Tijera4'] = Clip([(0, 'io', {}),
+    (4, 'io', dict(JUNTOS, pz=-.36, py=.05, tyaw=-60, pyaw=-26, trol=-8, tpit=22, gaz=-48, grad=.38, gh=1.02, waz=-120, wel=-6, wrol=90, dos=0, laz=-95, lrad=.40, lh=1.05, giro=-30)),
+    (9, 'in', dict(AIRE, giro=200, pz=.12, py=0, tyaw=24, pyaw=8, trol=0, tpit=6, gaz=70, grad=.57, gh=1.16, waz=76, wel=0, laz=-80, lrad=.50, lh=1.25)),
+    (15, 'lin', dict(giro=560, pz=.10, tyaw=30, waz=88, gh=1.22, wel=4)),
+    (20, 'io', dict(ANCHO_D, giro=720, pz=-.33, py=.10, tyaw=66, pyaw=30, trol=12, tpit=16, gaz=94, grad=.52, gh=1.20, waz=140, wel=14, laz=-18, lrad=.46, lh=1.05)),
+    (24, 'io', dict(tyaw=78, waz=166, wel=30, pz=-.27, gh=1.34)), (29, 'io', dict(tyaw=68, waz=158)), (42, 'io', fin(G_T, giro=720))], desde=(T['Tijera3'], 15))
 
 M = dict(arma='capilla')
-T['Martillo1'] = Clip([(0, 'io', fin(G_C)), (8, 'io', con(M_DER, **{**PIES, 'px': .05, 'py': -.06, 'waz': 146, 'wel': 18, 'tyaw': 64})), (13, 'in', dict(PASO_I, px=0, py=.10, pz=-.14, tyaw=-14, pyaw=-6, tpit=12, gaz=4, grad=.48, gh=.98, waz=-12, wel=-6)),
-    (18, 'golpe', con(M_IZQ, tyaw=-62, waz=-136)), (26, 'io', M_IZQ), (33, 'io', con(G_C, waz=-165, wel=74, gaz=-4, gh=1.24, grad=.36, wrol=140, dos=.5, tyaw=-18, pyaw=-6)), (42, 'io', fin(G_C, waz=-192))], **M)
-T['Martillo2'] = Clip([(0, 'io', fin(M_IZQ)), (5, 'io', dict(PIES, tyaw=-64, waz=-146, pz=-.18, py=0, giro=-12)), (10, 'in', dict(giro=120, tyaw=0, pyaw=0, gaz=0, grad=.46, waz=-10, wel=-2, rt=35, lt=20)), (16, 'golpe', dict(giro=350, tyaw=34, pyaw=14, gaz=36, waz=72, wel=4, pz=-.13, rt=10, lt=30)),
-    (21, 'out', con(M_DER, giro=360, waz=138)), (29, 'io', dict(waz=130)), (42, 'io', fin(G_C, giro=360))], **M)
-T['Martillo3'] = Clip([(0, 'io', fin(arriba(M_DER))), (9, 'io', con(M_ARRIBA, **PIES)), (12, 'out', dict(wel=134, tpit=-17, gh=1.70)), (17, 'choque', M_SUELO), (20, 'out', dict(wel=-22, gh=.80)), (23, 'in', dict(wel=-26, gh=.76)), (33, 'io', dict(tpit=33)), (49, 'io', fin(arriba(G_C)))], **M)
-T['Elevar'] = Clip([(0, 'io', con(fin(M_IZQ), gh=.90, wel=-16)), (6, 'io', dict(PIES, pz=-.27, py=-.03, tyaw=-56, pyaw=-26, tpit=26, gaz=-46, gh=.84, waz=-140, wel=-24, wrol=-60)), (11, 'in', dict(PASO_I, pz=-.12, py=.10, tyaw=-4, pyaw=0, tpit=8, gaz=0, grad=.50, gh=1.06, waz=0, wel=8, wrol=0)),
-    (16, 'golpe', con(M_ARRIBA, wel=124)), (24, 'io', M_ARRIBA), (38, 'io', fin(arriba(G_C)))], **M)
-T['Molino'] = Clip([(0, 'io', fin(M_DER)), (6, 'io', dict(PIES, py=0, pz=-.20, tyaw=66, waz=150, wel=8, giro=14)), (10, 'in', dict(giro=-100, tyaw=14, pyaw=6, gaz=22, grad=.48, waz=42, wel=-4, gh=1.0, rt=20, lt=35)), (22, 'lin', dict(giro=-520, tyaw=-4, gaz=6, waz=8, wel=0, gh=1.04)),
-    (30, 'out', con(M_IZQ, giro=-720, waz=-122)), (35, 'io', {}), (42, 'io', con(G_C, waz=-165, wel=74, gaz=-4, gh=1.24, grad=.36, wrol=140, dos=.5, tyaw=-18, pyaw=-6)), (52, 'io', fin(G_C, waz=-192, giro=-720))], **M)
-AIRE = dict(rx=.10, ry=-.22, rz=.62, rt=50, ryaw=10, lx=-.10, ly=.16, lz=.72, lt=20, lyaw=-5)
-T['Caida'] = Clip([(0, 'io', con(fin(arriba(M_DER)), **PASO_I)), (6, 'io', dict(PIES, pz=-.32, py=0, tpit=30, tyaw=36, gaz=50, gh=.86, waz=-30, wel=194)), (15, 'golpe', dict(AIRE, pz=.58, py=.10, tpit=-20, tyaw=6, pyaw=0, gaz=10, grad=.22, gh=2.30, waz=4, wel=136, wrol=0, hpit=6)), (17, 'out', dict(wel=144)),
-    (21, 'choque', con(M_SUELO, pz=-.26, tpit=38, gh=.73, wel=-22)), (24, 'out', dict(pz=-.35, tpit=46, gh=.67, wel=-20)), (29, 'io', dict(pz=-.31, tpit=42, gh=.70, wel=-22)), (39, 'io', dict(pz=-.29, tpit=40)), (54, 'io', fin(arriba(G_C)))], **M)
+T['Martillo1'] = Clip([(0, 'io', fin(G_C)),
+    (8, 'io', con(M_DER, {**JUNTOS, 'px': .08, 'py': -.12, 'pz': -.25, 'waz': 158, 'wel': 20, 'tyaw': 80, 'pyaw': 38, 'trol': 14, 'tpit': 6, 'gaz': 74, 'hyaw': 12})),
+    (13, 'in', dict(ANCHO_I, px=0, py=.18, pz=-.24, tyaw=-10, pyaw=-4, trol=-8, tpit=8, gaz=2, grad=.52, gh=1.00, waz=-14, wel=-6, hyaw=0)),
+    (18, 'io', con(M_IZQ, ANCHO_I, tyaw=-76, pyaw=-34, trol=-16, tpit=6, pz=-.22, waz=-146, wel=2, gaz=-58)), (23, 'io', dict(tyaw=-80, waz=-152, wel=10, grad=.37)), (28, 'io', dict(tyaw=-70, waz=-146)),
+    (35, 'io', con(G_C, waz=-172, wel=74, gaz=-4, gh=1.24, grad=.36, wrol=140, dos=.5, tyaw=-18, pyaw=-6)), (45, 'io', fin(G_C, waz=-192))], **M)
+T['Martillo2'] = Clip([(0, 'io', {}),   # el peso del martillo lo sigue arrastrando: vuelta entera
+    (4, 'in', dict(JUNTOS, giro=-70, pz=-.28, py=.04, tyaw=-60, trol=-18, waz=-138, wel=2, gaz=-50, grad=.44)),
+    (10, 'lin', dict(giro=-215, tyaw=-34, pyaw=-14, trol=-12, waz=-84, wel=-2, gaz=-30, grad=.52, gh=1.02, pz=-.22, lt=20, rt=30)),
+    (15, 'in', dict(ANCHO_I, giro=-335, tyaw=-30, py=.16, waz=-70, gaz=-26, wel=0)),
+    (20, 'io', con(M_IZQ, ANCHO_I, giro=-360, tyaw=-78, pyaw=-36, trol=-16, tpit=6, pz=-.25, waz=-150, wel=6, gaz=-60)), (25, 'io', dict(tyaw=-81, waz=-155, wel=13, grad=.37)), (30, 'io', dict(tyaw=-70, waz=-148)),
+    (37, 'io', con(G_C, giro=-360, waz=-172, wel=74, gaz=-4, gh=1.24, grad=.36, wrol=140, dos=.5, tyaw=-18, pyaw=-6)), (47, 'io', fin(G_C, waz=-192, giro=-360))], desde=(T['Martillo1'], 18), **M)
+ALTO = dict(waz=-178, wrol=180)   # martillo en alto, contado para que baje pasando por encima de la cabeza
+T['Martillo3'] = Clip([(0, 'io', {}),
+    (9, 'io', con(M_ARRIBA, {**ANCHO_I, 'ly': .30}, ALTO, wel=52, pz=.02, py=-.10, tpit=-22, tyaw=-6, pyaw=-4, gh=1.74, gaz=0, rt=50)), (12, 'io', dict(wel=42, tpit=-28, pz=.05, gh=1.78, rt=60)),
+    (17, 'choque', con(M_SUELO, {**ANCHO_I, 'ly': .60}, ALTO, wel=206, py=.26, pz=-.33, tpit=46, gh=.70)), (20, 'io', dict(pz=-.42, tpit=54, wel=204, gh=.66)), (25, 'io', dict(pz=-.37, tpit=49, wel=206, gh=.69)), (33, 'io', dict(pz=-.33, tpit=44)), (49, 'io', fin(G_C, waz=-192, wel=36))], desde=(T['Martillo2'], 20), **M)
+T['Elevar'] = Clip([(0, 'io', dict(wrol=0, dos=1, ldist=-.24, llado=0)),
+    (5, 'io', dict(JUNTOS, pz=-.38, py=-.06, tyaw=-64, pyaw=-30, trol=-10, tpit=36, gaz=-50, grad=.44, gh=.80, waz=-146, wel=-26, wrol=-60, hyaw=0)),
+    (11, 'in', dict(ANCHO_I, pz=-.12, py=.20, tyaw=-4, pyaw=0, trol=0, tpit=6, gaz=0, grad=.54, gh=1.16, waz=0, wel=26, wrol=0)),
+    (16, 'io', con(M_ARRIBA, {**ANCHO_I, 'ly': .34, 'rt': 55}, wel=128, pz=.05, py=.02, tpit=-26, gh=1.78)), (21, 'io', dict(wel=136, tpit=-22, pz=.02)), (26, 'io', dict(wel=128, tpit=-16, pz=-.04, rt=35)), (40, 'io', fin(arriba(G_C)))], desde=(T['Tijera1'], 12), **M)
+T['Molino'] = Clip([(0, 'io', dict(CON2)),   # dos vueltas hacia el mismo lado que venía la tijera
+    (4, 'in', dict(JUNTOS, giro=60, pz=-.30, tyaw=60, pyaw=26, trol=16, tpit=8, waz=134, wel=4, gaz=60, grad=.46, gh=1.04, wrol=90)),
+    (12, 'lin', dict(giro=330, tyaw=30, pyaw=12, trol=12, waz=78, wel=-4, gaz=30, grad=.53, gh=1.02, pz=-.24, lt=30, rt=20)),
+    (24, 'in', dict(giro=672, tyaw=28, waz=70, wel=6, gh=1.12, pz=-.20)),
+    (29, 'io', con(M_DER, ANCHO_D, giro=720, tyaw=78, pyaw=36, trol=16, waz=150, wel=14, pz=-.24, gaz=74)), (34, 'io', dict(tyaw=84, waz=166, wel=22)), (39, 'io', dict(tyaw=70, waz=158, wel=20)), (52, 'io', fin(G_C, giro=720))], desde=(T['Tijera2'], 11), **M)
+T['Caida'] = Clip([(0, 'io', dict(CON2)),   # salto con vuelta entera y todo el peso al caer
+    (6, 'io', dict(JUNTOS, pz=-.42, py=.04, tpit=36, tyaw=44, pyaw=20, trol=8, gaz=48, grad=.42, gh=.86, waz=138, wel=-10, wrol=90, giro=20)),
+    (15, 'io', dict(AIRE, rz=.72, lz=.86, pz=.72, py=.10, tpit=-24, tyaw=6, pyaw=0, trol=0, giro=-300, gaz=6, grad=.22, gh=2.46, waz=182, wel=50, wrol=180, hpit=6)), (18, 'io', dict(wel=40, tpit=-30, giro=-360, pz=.70)),
+    (21, 'choque', con(M_SUELO, {**ANCHO_I, 'ly': .56}, waz=182, wrol=180, wel=203, giro=-360, pz=-.28, py=.24, tpit=40, gh=.72)), (24, 'io', dict(pz=-.44, tpit=54, gh=.62, wel=200)), (29, 'io', dict(pz=-.38, tpit=48, gh=.67, wel=203)), (38, 'io', dict(pz=-.34, tpit=44)), (54, 'io', fin(G_C, waz=168, giro=-360))], desde=(T['Tijera3'], 15), **M)
+
+def estocada(f, gh, ty, wel, pies): return [(f-2, 'io', dict(grad=.22, tyaw=34, pyaw=14, gh=gh, wel=wel, py=.04)), (f, 'io', dict(pies, grad=.60, tyaw=-ty, pyaw=-ty*.4, wel=wel, py=.24))]
+T['Estocadas'] = Clip([(0, 'io', dict(wrol=0, dos=0)),
+    (5, 'io', dict(JUNTOS, pz=-.24, py=-.08, tyaw=56, pyaw=26, trol=6, tpit=12, gaz=32, grad=.20, gh=1.20, waz=-2, wel=0, laz=-10, lrad=.48, lh=1.15)),
+    (8, 'io', dict(ANCHO_I, grad=.60, gaz=8, tyaw=-34, pyaw=-14, py=.20, tpit=20, trol=-4, laz=-105)),
+    *estocada(12, 1.00, 38, -8, ANCHO_I), *estocada(16, 1.34, 46, 8, {**ANCHO_I, 'ly': .66, 'ry': -.54}), (19, 'io', dict(grad=.58, pz=-.30)), (23, 'io', dict(grad=.52)), (35, 'io', fin(G_T))], desde=(T['Martillo1'], 18))
+T['Zarpazo'] = Clip([(0, 'io', dict(dos=0)),   # se desliza agachado y corta de abajo hacia arriba
+    (5, 'io', dict(ANCHO_D, ry=.40, pz=-.42, py=0, tyaw=-76, pyaw=-34, trol=-10, tpit=34, gaz=-64, grad=.46, gh=.78, waz=-158, wel=-12, wrol=90, laz=-100, lrad=.44, lh=1.0)),
+    (9, 'in', dict(ry=.62, ly=-.50, pz=-.36, py=.24, tyaw=6, pyaw=4, trol=6, tpit=20, gaz=6, grad=.57, gh=1.02, waz=-6, wel=6, laz=-40)),
+    (14, 'io', dict(pz=-.18, py=.18, tyaw=76, pyaw=34, trol=16, tpit=-4, gaz=90, grad=.50, gh=1.56, waz=146, wel=44, laz=-12, lh=1.1)), (18, 'io', dict(tyaw=84, waz=168, wel=54)), (23, 'io', dict(tyaw=70, waz=158, wel=44)), (36, 'io', fin(G_T))], desde=(T['Martillo2'], 20))
 
 # ---------- disparo ----------
 D = dict(arma='regadera')

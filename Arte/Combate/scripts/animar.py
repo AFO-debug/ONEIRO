@@ -45,8 +45,11 @@ class Clip:
     """claves: (cuadro, curva, {canales}). Cada clave hereda lo que no cambia.
     Las claves se unen con una sola curva continua: el movimiento pasa por ellas sin detenerse, salvo donde cambia de sentido.
     curva: 'in' llega acelerando y sigue de largo; 'choque' llega acelerando y se frena en seco (el suelo); las demás, normal."""
-    def __init__(s, claves, bucle=False, vel=0, arma='tijeras', previo=None):
-        s.bucle, s.vel, s.arma = bucle, vel, arma; act = {**BASE, **(previo or {})}; s.t, s.c, s.v = [], [], []
+    def __init__(s, claves, bucle=False, vel=0, arma='tijeras', desde=None):
+        # desde=(clip, cuadro): empieza en la pose y con la velocidad que ese golpe lleva en ese cuadro, así el combo no se detiene
+        s.bucle, s.vel, s.arma = bucle, vel, arma; act = dict(BASE); s.t, s.c, s.v = [], [], []; impulso = {}
+        if desde:
+            otro, q = desde; act = {**otro.en(q)}; vuelta = round(act['giro']/360)*360; act['giro'] -= vuelta; a, b = otro.en(q-.25), otro.en(q+.25); impulso = {k: (b[k]-a[k])*2 for k in BASE if k not in PISAR and k not in ('rz', 'lz', 'rt', 'lt')}
         for t, c, d in claves:
             malos = set(d)-set(BASE); assert not malos, malos
             act = {**act, **d}; s.t.append(t); s.c.append(c); s.v.append(act)
@@ -60,6 +63,7 @@ class Clip:
                 h0, h1 = s.t[i]-s.t[i-1], s.t[i+1]-s.t[i]; w0, w1 = 2*h1+h0, h1+2*h0; m = (w0+w1)/(w0/a+w1/b)
                 if s.c[i] == 'in': m = np.sign(a)*min(max(abs(m), 1.4*abs(a)), 3*min(abs(a), abs(b)))
                 l[i] = e[i] = m
+            if k in impulso: e[0] = impulso[k]
             s.sale[k], s.entra[k] = e, l
     def valor(s, k, f):
         f = min(max(f, 0), s.fin); i = min(max(np.searchsorted(s.t, f, 'right')-1, 0), len(s.t)-2); h = s.t[i+1]-s.t[i]; u = (f-s.t[i])/h; a, b = s.v[i][k], s.v[i+1][k]
@@ -81,7 +85,7 @@ class Clip:
             for c in ('x', 'y', 'yaw'): r[q+c] = a[q+c]+(b[q+c]-a[q+c])*e
             if dist[q] > .05 and max(a[q+'z'], b[q+'z']) < .03: alto = min(.13, .03+.17*dist[q]); r[q+'z'] += alto*sin(pi*u)**1.5; r[q+'t'] += 130*alto*sin(pi*u)**1.5*(1-u)
         # en las vueltas gira sobre la punta de un pie y el otro va por el aire
-        g = abs(s.valor('giro', f+1)-s.valor('giro', f-1))/2; w = suave((g-6)/20)
+        g = abs(s.valor('giro', f+1)-s.valor('giro', f-1))/2; w = suave((g-6)/20)*(1-suave(min(r['rz'], r['lz'])/.12))
         if w > 0:
             q, o = ('l', 'r') if s.valor('giro', f+1) > s.valor('giro', f-1) else ('r', 'l'); m = 1 if o == 'r' else -1
             for c, v in ((q+'x', r['px']-.03*m), (q+'y', r['py']), (q+'z', 0), (q+'t', 34), (o+'x', r['px']+.20*m), (o+'y', r['py']-.16), (o+'z', .15), (o+'t', 30)): r[c] += (v-r[c])*w
@@ -111,7 +115,7 @@ class Cuerpo:
         # la cadera baja si un pie que pisa no llega
         for _ in range(3):
             for S in 'RL':
-                an = cad+Rc@(R0['muslo.'+S]-R0['cadera']); v = pies[S][0]-an; L = .803; h = np.hypot(v[0], v[1]); pisa = 1-suave(k[('r' if S == 'R' else 'l')+'z']/.12)
+                an = cad+Rc@(R0['muslo.'+S]-R0['cadera']); v = pies[S][0]-an; L = .803; h = np.hypot(v[0], v[1]); pisa = (1-suave(k[('r' if S == 'R' else 'l')+'z']/.12))*(1-suave((h/L-.72)/.22))   # si el pie quedó muy lejos no se hunde: levanta el talón
                 if np.linalg.norm(v) > L and h < L and pisa > 0: cad[2] -= max(0, -v[2]-np.sqrt(L*L-h*h))*pisa
         Rt = giro3(k['tyaw'], k['tpit'], k['trol']); Rh = giro3(k['hyaw'], k['hpit'], 0); medio = entre_giros(Rc, Rt, .5)
         s.pon('cadera', Rc, cad); s.hijo('columna', 'cadera', medio); s.hijo('pecho', 'columna', Rt); s.hijo('cuello', 'pecho', entre_giros(Rt, Rh, .5)); s.hijo('cabeza', 'cuello', Rh)
