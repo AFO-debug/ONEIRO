@@ -1,0 +1,268 @@
+{
+ "materiales": [
+  {
+   "nombre": "Cielo",
+   "textura": "cielo",
+   "tipo": "cielo",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Damero",
+   "textura": "damero",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Dorado",
+   "textura": "dorado",
+   "tipo": "metal",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Esclera",
+   "textura": "esclera",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Espina",
+   "textura": "espina",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Estandarte azul",
+   "textura": "estandarte_azul",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Estandarte rosa",
+   "textura": "estandarte_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Hierba",
+   "textura": "hierba",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Iris",
+   "textura": "iris",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Losas",
+   "textura": "losas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Nube",
+   "textura": "nube",
+   "tipo": "nube",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo lila",
+   "textura": "petalo_lila",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo rojo",
+   "textura": "petalo_rojo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Petalo rosa",
+   "textura": "petalo_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra azul",
+   "textura": "piedra_azul",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra clara",
+   "textura": "piedra_clara",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra lavanda",
+   "textura": "piedra_lavanda",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra lisa",
+   "textura": "piedra_lisa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Piedra rosa",
+   "textura": "piedra_rosa",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Roca",
+   "textura": "roca",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Seto",
+   "textura": "seto",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tallo",
+   "textura": "tallo",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Tejas",
+   "textura": "tejas",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Vacio",
+   "textura": "",
+   "tipo": "",
+   "color": [
+    0.112,
+    0.1,
+    0.143
+   ]
+  },
+  {
+   "nombre": "Ventana",
+   "textura": "ventana",
+   "tipo": "",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "nombre": "Ventana encendida",
+   "textura": "ventana_luz",
+   "tipo": "luz",
+   "color": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "choques": [
+  "Suelo",
+  "Ruinas del borde"
+ ]
+}
